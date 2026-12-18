@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ee">
+  <title>三角形邊長比與中點截線｜解題實驗室</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ee;
+      --surface: #fffefa;
+      --ink: #182e32;
+      --muted: #586a68;
+      --line: #dce2d9;
+      --accent: #17665b;
+      --accent-light: #e3efe8;
+      --result: #9c581e;
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-synthesis: none;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.65; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; opacity: .42; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #b27629; outline-offset: 3px; }
+    .shell { max-width: 1320px; margin: 0 auto; padding: 0 40px; }
+    .masthead { border-bottom: 1px solid var(--line); }
+    .masthead .shell { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+    .brand { display: flex; gap: 12px; align-items: center; font-size: 19px; font-weight: 750; letter-spacing: .025em; }
+    .brand-mark { display: flex; align-items: center; justify-content: space-around; width: 37px; height: 26px; position: relative; }
+    .brand-mark::before { content: ""; position: absolute; left: 5px; right: 5px; height: 2px; background: var(--accent); }
+    .brand-mark i { z-index: 1; border: 2px solid var(--accent); width: 9px; height: 9px; border-radius: 50%; background: var(--paper); }
+    .brand-mark i:nth-child(2) { background: var(--accent); }
+    .subject { color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .045em; }
+    main { padding-top: 32px !important; padding-bottom: 48px !important; }
+    .question { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 27px; }
+    .question-text { max-width: 850px; }
+    .eyebrow { color: var(--accent); font-size: 12px; font-weight: 750; letter-spacing: .13em; margin: 0 0 7px; }
+    h1 { font-size: clamp(29px, 3.3vw, 46px); font-weight: 760; letter-spacing: -.04em; line-height: 1.2; margin: 0 0 13px; }
+    .problem { font-size: 16px; color: var(--muted); margin: 0; }
+    .workspace { display: grid; grid-template-columns: 252px minmax(0, 1fr); gap: 23px; align-items: start; grid-template-areas: "steps stage"; }
+    .step-panel { grid-area: steps; min-width: 0; }
+    .panel-heading { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 12px; }
+    .panel-heading h2 { margin: 0; font-size: 16px; }
+    .panel-heading span { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .step-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 5px; }
+    .step-button { width: 100%; display: flex; gap: 12px; align-items: center; border: 1px solid transparent; text-align: left; background: transparent; color: var(--ink); padding: 10px 12px; min-height: 53px; border-radius: 9px; transition: background .15s ease, border .15s ease; }
+    .step-button:hover { background: #eeefe8; }
+    .step-button[aria-current="step"] { background: var(--accent-light); border-color: #b7d4c5; font-weight: 700; color: #155548; }
+    .step-number { display: grid; place-items: center; font-size: 13px; font-weight: 650; color: var(--muted); flex: none; width: 27px; height: 27px; border-radius: 50%; border: 1px solid #cdd7ce; font-variant-numeric: tabular-nums; }
+    .step-button[aria-current="step"] .step-number { background: var(--accent); border-color: var(--accent); color: white; }
+    .step-button.is-past .step-number { border-color: transparent; color: var(--accent); background: #e3e9df; }
+    .step-label { overflow-wrap: anywhere; font-size: 14px; }
+    .keyboard-note { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+    .keyboard-note kbd { display: inline-block; padding: 0 5px; min-width: 22px; text-align: center; border-radius: 4px; border: 1px solid #ccd3cc; background: var(--surface); font-family: inherit; }
+    .lesson { grid-area: stage; background: var(--surface); border: 1px solid #d7dfd5; border-radius: 17px; min-width: 0; overflow: hidden; box-shadow: 0 8px 25px #1b392807; }
+    .lesson-heading { display: flex; gap: 18px; align-items: flex-start; justify-content: space-between; padding: 24px 27px 17px; }
+    .lesson-heading h2 { font-size: clamp(21px, 2.5vw, 30px); line-height: 1.3; letter-spacing: -.025em; margin: 3px 0 0; }
+    .step-count { font-size: 12px; color: var(--accent); font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: .035em; margin: 0; }
+    .step-tag { color: var(--accent); border: 1px solid #c6d9ca; background: #f2f7f0; border-radius: 5px; font-size: 12px; font-weight: 650; padding: 4px 9px; flex-shrink: 0; margin-top: 3px; }
+    .diagram { margin: 0 27px; border: 1px solid #dce4d9; border-radius: 12px; overflow: hidden; background: #f6f8f2; }
+    canvas { display: block; width: 100%; height: auto; }
+    .legend { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 27px; padding: 10px 0; color: var(--muted); font-size: 12px; }
+    .legend-types { display: flex; flex-wrap: wrap; gap: 16px; }
+    .legend-line { display: inline-block; width: 22px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 5px; background: var(--accent); }
+    .derivation { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); margin: 1px 27px 22px; border-top: 1px solid var(--line); padding-top: 16px; gap: 25px; }
+    .section-label { display: block; color: var(--muted); font-size: 12px; font-weight: 650; letter-spacing: .04em; margin: 0 0 7px; }
+    .formulas { display: grid; gap: 9px; }
+    .formula { color: var(--ink); font-size: clamp(23px, 2.4vw, 32px); min-width: 0; overflow-x: auto; }
+    .formula math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; font-size: 1em; text-align: left; }
+    .formula.emphasis { color: var(--result); }
+    .reason { color: #405856; font-size: 14px; margin: 0; line-height: 1.8; }
+    .answer { padding: 8px 11px; border-radius: 7px; margin-top: 9px; color: #744315; background: #f7eddf; font-size: 13px; font-weight: 700; }
+    .transport { border-top: 1px solid var(--line); background: #fbfcf8; padding: 16px 27px 19px; }
+    .timeline { display: flex; gap: 13px; align-items: center; margin-bottom: 14px; }
+    .timeline input { width: 100%; min-width: 0; cursor: pointer; accent-color: var(--accent); height: 18px; margin: 0; }
+    .time { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .controls { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+    .control { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid #cbd9cb; background: var(--surface); color: var(--ink); border-radius: 8px; padding: 9px 16px; min-height: 43px; font-size: 14px; font-weight: 650; white-space: nowrap; transition: background .15s ease; }
+    .control:not(:disabled):hover { background: var(--accent-light); }
+    .play { color: var(--accent); border-color: #a7c2b4; }
+    .next { background: var(--accent); border-color: var(--accent); color: white; }
+    .next:not(:disabled):hover { background: #105648; }
+    .button-icon { font-size: 15px; line-height: 1; }
+    .play .button-icon { font-size: 12px; min-width: 15px; }
+    .source-note { color: var(--muted); font-size: 12px; margin: 17px 0 0; }
+    .screen-reader-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    .exam-link { display: inline-block; color: var(--accent); font-size: 14px; font-weight: 700; text-underline-offset: 3px; margin-top: 14px; }
+    .exam-section { margin: 34px 0 0; scroll-margin-top: 16px; }
+    .exam-section h2 { font-size: clamp(21px, 2.5vw, 27px); margin: 0 0 5px; }
+    .exam-intro { color: var(--muted); font-size: 14px; margin: 0 0 15px; }
+    .exam-sheet { max-width: 740px; background: #fff; color: #202522; border: 1px solid #d5d8d3; border-radius: 9px; padding: 17px 22px; }
+    .exam-figure { margin: 0 0 10px; max-width: 680px; }
+    .exam-figure figcaption { font-size: 12px; color: #414743; text-align: center; }
+    .exam-items { display: grid; gap: 6px; }
+    .exam-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-width: 0; font-size: 14px; line-height: 1.55; }
+    .exam-item math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 22px; max-width: 100%; overflow-x: auto; }
+    .exam-item.final { border-top: 1px solid #c7cbc6; padding-top: 8px; margin-top: 4px; font-weight: 700; }
+    [hidden] { display: none !important; }
+
+    @media print {
+      body { background: #fff; }
+      .masthead, .question, .workspace, .source-note, .screen-reader-only, .exam-intro { display: none !important; }
+      main.shell { padding: 0 !important; }
+      .exam-section { margin: 0; break-inside: avoid; }
+      .exam-sheet { max-width: 100%; padding: 0; border: 0; }
+    }
+    @media (max-width: 1000px) {
+      .shell { padding-inline: 25px; }
+      .workspace { grid-template-columns: 205px minmax(0, 1fr); gap: 16px; }
+      .lesson-heading { padding-inline: 20px; }
+      .diagram, .legend, .derivation { margin-inline: 20px; }
+      .transport { padding-inline: 20px; }
+      .derivation { gap: 17px; }
+    }
+    @media (min-width: 1100px) {
+      .lesson-content { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(255px, 1fr); gap: 20px; padding: 0 27px 22px; align-items: start; }
+      .diagram, .legend { margin-inline: 0; }
+      .derivation { grid-template-columns: minmax(0, 1fr); gap: 22px; border-top: 0; border-left: 1px solid var(--line); margin: 0; padding: 1px 0 0 20px; align-content: start; }
+      .formula { font-size: clamp(22px, 1.9vw, 28px); }
+    }
+    @media (min-width: 721px) and (max-width: 900px) {
+      .derivation { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .shell { padding-inline: 16px; }
+      .masthead .shell { min-height: 54px; }
+      .brand { font-size: 17px; gap: 7px; }
+      .brand-mark { width: 29px; }
+      .subject { font-size: 12px; letter-spacing: 0; }
+      main { padding-top: 22px !important; }
+      .question { margin-bottom: 20px; }
+      .problem { font-size: 14px; line-height: 1.7; }
+      .workspace { grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage" "steps"; gap: 25px; }
+      .lesson { border-radius: 12px; }
+      .lesson-heading { padding: 17px 16px 13px; }
+      .diagram, .legend, .derivation { margin-inline: 12px; }
+      .legend { gap: 4px; font-size: 11px; }
+      .legend-types { gap: 10px; }
+      .derivation { grid-template-columns: minmax(0, 1fr); gap: 15px; padding-top: 13px; margin-bottom: 17px; }
+      .formula { font-size: 25px; }
+      .transport { padding: 13px 12px 15px; }
+      .control { padding-inline: 11px; font-size: 13px; gap: 5px; }
+      .controls { gap: 6px; }
+      .step-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+      .step-button { padding: 8px 6px; gap: 8px; }
+      .step-label { font-size: 13px; }
+      .keyboard-note { display: none; }
+      .exam-sheet { padding: 13px; }
+      .exam-item math { font-size: 19px; }
+    }
+    @media (max-width: 360px) {
+      .formula { font-size: 23px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>解題實驗室</div>
+      <div class="subject" id="subjectName"></div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="question" aria-labelledby="problem-title">
+      <div class="question-text">
+        <p class="eyebrow">互動解題</p>
+        <h1 id="problem-title"></h1>
+        <p class="problem" id="questionText"></p>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <article class="lesson" aria-label="互動解題畫面">
+        <div class="lesson-heading">
+          <div><p class="step-count" id="stepCount"></p><h2 id="stepTitle"></h2></div>
+          <span class="step-tag" id="stepTag"></span>
+        </div>
+
+        <div class="lesson-content">
+          <div class="visual">
+            <figure class="diagram">
+              <canvas id="diagram" width="1520" height="840" role="img" aria-label="解題圖形"></canvas>
+            </figure>
+            <div class="legend" id="diagramLegend" hidden>
+              <div class="legend-types" id="legendTypes"></div><span id="diagramCaption"></span>
+            </div>
+          </div>
+          <div class="derivation">
+            <div id="formulaGroup">
+              <span class="section-label">列式與計算</span>
+              <div class="formulas" id="formulas"></div>
+            </div>
+            <div>
+              <span class="section-label">為什麼這樣算？</span>
+              <p class="reason" id="stepReason"></p>
+              <div class="answer" id="stepResult" hidden></div>
+              <a class="exam-link" id="examLink" href="#exam-answer" hidden>查看考卷標準答案 →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="transport">
+          <div class="timeline">
+            <input type="range" id="timeline" min="0" value="0" step="0.1" aria-label="解題播放時間">
+            <span class="time" id="timeDisplay"></span>
+          </div>
+          <div class="controls">
+            <button type="button" class="control" id="previous"><span aria-hidden="true">←</span> 上一步</button>
+            <button type="button" class="control play" id="play"><span class="button-icon" id="playIcon" aria-hidden="true">▶</span><span id="playLabel">自動播放</span></button>
+            <button type="button" class="control next" id="next">下一步 <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </article>
+
+      <aside class="step-panel" aria-labelledby="steps-heading">
+        <div class="panel-heading"><h2 id="steps-heading">解題步驟</h2><span id="stepCounter"></span></div>
+        <ol class="step-list" id="stepList"></ol>
+        <a class="exam-link" href="#exam-answer">考卷標準答案 →</a>
+        <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> 切換步驟　<kbd>空白</kbd> 播放</p>
+      </aside>
+    </div>
+    <section class="exam-section" id="exam-answer" aria-labelledby="exam-heading">
+      <h2 id="exam-heading">考卷標準答案</h2>
+      <p class="exam-intro">考卷上可直接書寫的精簡列式與必要圖形。</p>
+      <div class="exam-sheet">
+        <figure class="exam-figure" id="examFigure" hidden>
+          <canvas id="examDiagram" width="1520" height="440" role="img"></canvas>
+          <figcaption id="examCaption" hidden></figcaption>
+        </figure>
+        <div class="exam-items" id="examItems"></div>
+      </div>
+    </section>
+    <p class="source-note" id="sourceNote" hidden></p>
+    <p id="announcement" class="screen-reader-only" aria-live="polite"></p>
+  </main>
+
+  <script>
+    const lesson = {
+  "subject": "math",
+  "slug": "triangle-segment-ratio-midpoint",
+  "title": "三角形邊長比與中點截線",
+  "topic": "平面幾何・平行線截比例線段",
+  "description": "利用輔助平行線與平行線截比例線段性質，逐步求出 △ABC 底邊上的線段比 BF : FC。",
+  "question": "如附圖，△ABC 中，AD : DC = 1 : 3，E 為 BD 之中點，AE 之延長線交 BC 於 F，求 BF : FC。",
+  "note": "本題以「作輔助平行線」作為主要教學解法，並於最後一步以孟氏定理進行獨立驗算。",
+  "legend": [
+    {
+      "label": "輔助線／焦點三角形",
+      "color": "#17665b"
+    },
+    {
+      "label": "所求線段與結論",
+      "color": "#9c581e"
+    }
+  ],
+  "diagramCaption": "點擊播放或切換步驟，觀察比例如何從側邊傳遞到底邊 BC",
+  "steps": [
+    {
+      "title": "讀題並標示已知比例與中點",
+      "short": "讀題標示",
+      "tag": "已知條件",
+      "duration": 5,
+      "animationDuration": 0.7,
+      "diagram": {
+        "type": "setup"
+      },
+      "formulas": [
+        "\u003cmover\u003e\u003cmi\u003eAD\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e:\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eDC\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e1\u003c/mn\u003e\u003cmo\u003e:\u003c/mo\u003e\u003cmn\u003e3\u003c/mn\u003e",
+        "\u003cmover\u003e\u003cmi\u003eBE\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eED\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e"
+      ],
+      "reason": "從題意可知點 D 將 AC 分成 1 : 3 兩段，而 E 是 BD 的中點。我們要找出底邊 BC 上兩段線段 BF 與 FC 的比值。",
+      "description": "△ABC 中，D 在 AC 上且 AD : DC = 1 : 3，E 為 BD 中點，AF 交 BC 於 F。"
+    },
+    {
+      "title": "過 D 作輔助線 DG 平行 AF",
+      "short": "作輔助線",
+      "tag": "輔助線",
+      "duration": 5.5,
+      "animationDuration": 0.85,
+      "diagram": {
+        "type": "auxiliary"
+      },
+      "formulas": [
+        "\u003cmover\u003e\u003cmi\u003eDG\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e∥\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eAF\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e"
+      ],
+      "reason": "直接觀察原圖不易將 AD : DC 與 BE = ED 連結到底邊 BC。過 D 作一條平行 AF 的輔助線 DG，就能利用「平行線截比例線段」把已知比例傳遞到底邊上。",
+      "description": "從點 D 向下作出與 AF 平行的線段 DG，交底邊 BC 於點 G。"
+    },
+    {
+      "title": "在 △BDG 中求出 BF 與 FG 的關係",
+      "short": "看 △BDG",
+      "tag": "平行線截比例",
+      "duration": 6,
+      "animationDuration": 0.85,
+      "diagram": {
+        "type": "triangleBDG"
+      },
+      "formulas": [
+        "\u003cmo\u003e△\u003c/mo\u003e\u003cmi\u003eBDG\u003c/mi\u003e\u003cmtext\u003e：\u003c/mtext\u003e\u003cmover\u003e\u003cmi\u003eEF\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e∥\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eDG\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e",
+        "\u003cmover\u003e\u003cmi\u003eBF\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e:\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eFG\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eBE\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e:\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eED\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e",
+        "\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e1\u003c/mn\u003e\u003cmo\u003e:\u003c/mo\u003e\u003cmn\u003e1\u003c/mn\u003e\u003cmo\u003e⇒\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eBF\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eFG\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e"
+      ],
+      "reason": "在 △BDG 中，EF 平行底邊 DG 且 E 是 BD 的中點，由平行線截比例線段性質可知 F 必為 BG 的中點，因此 BF = FG。",
+      "result": "BF = FG",
+      "description": "突顯 △BDG，EF 平行 DG 且 BE = ED，推得 BF = FG。"
+    },
+    {
+      "title": "在 △CAF 中求出 FG 與 GC 的關係",
+      "short": "看 △CAF",
+      "tag": "平行線截比例",
+      "duration": 6,
+      "animationDuration": 0.85,
+      "diagram": {
+        "type": "triangleCAF"
+      },
+      "formulas": [
+        "\u003cmo\u003e△\u003c/mo\u003e\u003cmi\u003eCAF\u003c/mi\u003e\u003cmtext\u003e：\u003c/mtext\u003e\u003cmover\u003e\u003cmi\u003eDG\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e∥\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eAF\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e",
+        "\u003cmover\u003e\u003cmi\u003eFG\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e:\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eGC\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eAD\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e:\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eDC\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e1\u003c/mn\u003e\u003cmo\u003e:\u003c/mo\u003e\u003cmn\u003e3\u003c/mn\u003e"
+      ],
+      "reason": "接著看 △CAF，因為 DG 平行 AF，平行線截兩邊成比例，所以底邊上的 FG : GC 等於另一邊的 AD : DC = 1 : 3。",
+      "result": "FG : GC = 1 : 3",
+      "description": "突顯 △CAF，DG 平行 AF，將 AD : DC = 1 : 3 傳遞為 FG : GC = 1 : 3。"
+    },
+    {
+      "title": "合併比例單位，求出 BF : FC",
+      "short": "合併比例",
+      "tag": "答案",
+      "duration": 5.5,
+      "animationDuration": 0.85,
+      "diagram": {
+        "type": "combine"
+      },
+      "formulas": [
+        "\u003cmover\u003e\u003cmi\u003eBF\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eFG\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmi\u003ek\u003c/mi\u003e\u003cmo\u003e,\u003c/mo\u003e\u003cmspace width=\"0.5em\"/\u003e\u003cmover\u003e\u003cmi\u003eGC\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e3\u003c/mn\u003e\u003cmi\u003ek\u003c/mi\u003e",
+        "\u003cmover\u003e\u003cmi\u003eFC\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmi\u003ek\u003c/mi\u003e\u003cmo\u003e+\u003c/mo\u003e\u003cmn\u003e3\u003c/mn\u003e\u003cmi\u003ek\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e4\u003c/mn\u003e\u003cmi\u003ek\u003c/mi\u003e",
+        "\u003cmover\u003e\u003cmi\u003eBF\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e:\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eFC\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmi\u003ek\u003c/mi\u003e\u003cmo\u003e:\u003c/mo\u003e\u003cmn\u003e4\u003c/mn\u003e\u003cmi\u003ek\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e1\u003c/mn\u003e\u003cmo\u003e:\u003c/mo\u003e\u003cmn\u003e4\u003c/mn\u003e"
+      ],
+      "reason": "兩組比例都以 FG 為 1 份，可直接令 BF = FG = k，則 GC = 3k。將 FG 與 GC 相加即得 FC = 4k，因此 BF : FC = 1 : 4。",
+      "result": "BF : FC = 1 : 4",
+      "description": "底邊 BC 標記為 BF = k、FG = k、GC = 3k，合併 FC = 4k，得出 BF : FC = 1 : 4。"
+    },
+    {
+      "title": "用孟氏定理獨立驗算",
+      "short": "定理驗算",
+      "tag": "驗算",
+      "duration": 5.5,
+      "animationDuration": 0.85,
+      "diagram": {
+        "type": "verify"
+      },
+      "formulas": [
+        "\u003cmfrac\u003e\u003cmover\u003e\u003cmi\u003eBF\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmover\u003e\u003cmi\u003eFC\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003c/mfrac\u003e\u003cmo\u003e⋅\u003c/mo\u003e\u003cmfrac\u003e\u003cmover\u003e\u003cmi\u003eCA\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmover\u003e\u003cmi\u003eAD\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003c/mfrac\u003e\u003cmo\u003e⋅\u003c/mo\u003e\u003cmfrac\u003e\u003cmover\u003e\u003cmi\u003eDE\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmover\u003e\u003cmi\u003eEB\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003c/mfrac\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e1\u003c/mn\u003e",
+        "\u003cmfrac\u003e\u003cmover\u003e\u003cmi\u003eBF\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmover\u003e\u003cmi\u003eFC\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003c/mfrac\u003e\u003cmo\u003e⋅\u003c/mo\u003e\u003cmfrac\u003e\u003cmn\u003e4\u003c/mn\u003e\u003cmn\u003e1\u003c/mn\u003e\u003c/mfrac\u003e\u003cmo\u003e⋅\u003c/mo\u003e\u003cmfrac\u003e\u003cmn\u003e1\u003c/mn\u003e\u003cmn\u003e1\u003c/mn\u003e\u003c/mfrac\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e1\u003c/mn\u003e",
+        "\u003cmover\u003e\u003cmi\u003eBF\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e:\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eFC\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e1\u003c/mn\u003e\u003cmo\u003e:\u003c/mo\u003e\u003cmn\u003e4\u003c/mn\u003e"
+      ],
+      "reason": "對 △BCD 與截線 A-E-F 套用孟氏定理：CA / AD = (1 + 3) / 1 = 4，DE / EB = 1，乘積為 1 同樣解得 BF : FC = 1 : 4，確認解答正確。",
+      "result": "驗算無誤：BF : FC = 1 : 4",
+      "description": "突顯 △BCD 與截線 A-E-F，三段比值乘積為 1，驗證 BF : FC = 1 : 4。"
+    }
+  ],
+  "exam": {
+    "diagram": {
+      "type": "exam"
+    },
+    "diagramDescription": "考卷簡圖：△ABC 中標示 D、E、F 與輔助平行線 DG ∥ AF，並標記 AD : DC = 1 : 3 與 BE = ED。",
+    "diagramCaption": "作輔助線 DG ∥ AF 交 BC 於 G",
+    "items": [
+      {
+        "text": "過 D 作輔助線交 BC 於 G：",
+        "formula": "\u003cmover\u003e\u003cmi\u003eDG\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e∥\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eAF\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e"
+      },
+      {
+        "text": "在 △BDG 中，因 EF ∥ DG 且 E 為 BD 中點：",
+        "formula": "\u003cmover\u003e\u003cmi\u003eBF\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e:\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eFG\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eBE\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e:\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eED\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e1\u003c/mn\u003e\u003cmo\u003e:\u003c/mo\u003e\u003cmn\u003e1\u003c/mn\u003e\u003cmo\u003e⇒\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eBF\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eFG\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e"
+      },
+      {
+        "text": "在 △CAF 中，因 DG ∥ AF：",
+        "formula": "\u003cmover\u003e\u003cmi\u003eFG\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e:\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eGC\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eAD\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e:\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eDC\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e1\u003c/mn\u003e\u003cmo\u003e:\u003c/mo\u003e\u003cmn\u003e3\u003c/mn\u003e"
+      },
+      {
+        "text": "設 BF = FG = k（k \u003e 0），則 GC = 3k：",
+        "formula": "\u003cmover\u003e\u003cmi\u003eFC\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eFG\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e+\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eGC\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e4\u003c/mn\u003e\u003cmi\u003ek\u003c/mi\u003e"
+      },
+      {
+        "text": "答",
+        "formula": "\u003cmover\u003e\u003cmi\u003eBF\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e:\u003c/mo\u003e\u003cmover\u003e\u003cmi\u003eFC\u003c/mi\u003e\u003cmo stretchy=\"true\"\u003e&#xAF;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e1\u003c/mn\u003e\u003cmo\u003e:\u003c/mo\u003e\u003cmn\u003e4\u003c/mn\u003e"
+      }
+    ]
+  }
+};
+    const steps = lesson.steps;
+    const subjects = { math: '數學', physics: '物理', chemistry: '化學' };
+    const elements = Object.fromEntries([
+      'subjectName', 'problem-title', 'questionText', 'sourceNote', 'stepCount', 'stepTitle', 'stepTag',
+      'formulaGroup', 'formulas', 'stepReason', 'stepResult', 'examLink', 'diagram', 'diagramLegend',
+      'legendTypes', 'diagramCaption', 'timeline', 'timeDisplay', 'previous', 'play', 'playIcon',
+      'playLabel', 'next', 'stepCounter', 'stepList', 'announcement', 'examFigure', 'examDiagram',
+      'examCaption', 'examItems'
+    ].map(id => [id, document.getElementById(id)]));
+
+    elements.subjectName.textContent = [subjects[lesson.subject], lesson.topic].filter(Boolean).join(' / ');
+    elements['problem-title'].textContent = lesson.title;
+    elements.questionText.textContent = lesson.question;
+    elements.sourceNote.textContent = lesson.note || '';
+    elements.sourceNote.hidden = !lesson.note;
+
+    const mathNamespace = 'http://www.w3.org/1998/Math/MathML';
+    const mathTags = new Set('math mrow mi mn mo mtext mfrac msqrt mroot msub msup msubsup munder mover munderover mtable mtr mtd mstyle mspace mpadded menclose'.split(' '));
+    const mathAttributes = new Set('xmlns display mathvariant stretchy fence separator largeop movablelimits accent accentunder columnalign rowalign columnspacing rowspacing linethickness notation displaystyle scriptlevel mathsize width height depth lspace rspace form'.split(' '));
+
+    function makeMath(fragment, display = 'block') {
+      const doc = new DOMParser().parseFromString(
+        `<math xmlns="${mathNamespace}" display="${display}"><mrow>${fragment}</mrow></math>`, 'application/xml'
+      );
+      const root = doc.documentElement;
+      for (const node of [root, ...root.querySelectorAll('*')]) {
+        if (node.namespaceURI !== mathNamespace || !mathTags.has(node.localName) ||
+            [...node.attributes].some(attribute => !mathAttributes.has(attribute.name))) {
+          throw new Error(`Invalid MathML formula: ${fragment}`);
+        }
+      }
+      return document.importNode(root, true);
+    }
+
+    const palette = { ink: '#182e32', muted: '#60756c', accent: '#17665b', result: '#9c581e', positive: '#b94e3d', negative: '#286781', paper: '#f6f8f2' };
+    const monochrome = { ink: '#202522', muted: '#555b56', accent: '#202522', result: '#202522', positive: '#202522', negative: '#202522', paper: '#ffffff' };
+    const diagramFont = '"PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+
+    function drawingTools(context, width, height, colors) {
+      return {
+        width, height, colors,
+        line(x1, y1, x2, y2, color = colors.ink, weight = 2, dash = []) {
+          context.save();
+          context.strokeStyle = color; context.lineWidth = weight; context.setLineDash(dash);
+          context.beginPath(); context.moveTo(x1, y1); context.lineTo(x2, y2); context.stroke();
+          context.restore();
+        },
+        circle(x, y, radius, fill, stroke, weight = 2) {
+          context.save();
+          context.beginPath(); context.arc(x, y, radius, 0, Math.PI * 2);
+          if (fill) { context.fillStyle = fill; context.fill(); }
+          if (stroke) { context.strokeStyle = stroke; context.lineWidth = weight; context.stroke(); }
+          context.restore();
+        },
+        text(value, x, y, size = 24, color = colors.ink, weight = 600, align = 'center') {
+          context.save();
+          context.font = `${weight} ${size}px ${diagramFont}`;
+          context.fillStyle = color; context.textAlign = align; context.textBaseline = 'middle';
+          context.fillText(String(value), x, y); context.restore();
+        },
+        arrow(x1, y1, x2, y2, progress = 1, color = colors.accent, weight = 4) {
+          const dx = (x2 - x1) * progress;
+          const dy = (y2 - y1) * progress;
+          const length = Math.hypot(dx, dy);
+          if (length < 1) return;
+          const angle = Math.atan2(dy, dx);
+          const tip = Math.min(13, length);
+          context.save();
+          context.strokeStyle = color; context.fillStyle = color; context.lineWidth = weight;
+          context.lineCap = 'round'; context.beginPath(); context.moveTo(x1, y1);
+          context.lineTo(x1 + dx - Math.cos(angle) * tip, y1 + dy - Math.sin(angle) * tip); context.stroke();
+          context.translate(x1 + dx, y1 + dy); context.rotate(angle);
+          context.beginPath(); context.moveTo(0, 0); context.lineTo(-tip, -tip * .55);
+          context.lineTo(-tip, tip * .55); context.closePath(); context.fill(); context.restore();
+        }
+      };
+    }
+
+    function prepareCanvas(canvas, width, height, background, grid = false) {
+      const context = canvas.getContext('2d');
+      context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+      context.clearRect(0, 0, width, height);
+      context.fillStyle = background; context.fillRect(0, 0, width, height);
+      if (grid) {
+        context.fillStyle = '#d8e3d7';
+        for (let x = 20; x < width; x += 29) {
+          for (let y = 20; y < height; y += 29) {
+            context.beginPath(); context.arc(x, y, .75, 0, Math.PI * 2); context.fill();
+          }
+        }
+      }
+      return context;
+    }
+
+    // Interactive and exam geometry renderer for △ABC segment ratio problem.
+    // Exact math coordinates: B=(0,0), C=(5,0), A=(1,4) -> D=(2,3), E=(1,1.5), F=(1,0), G=(2,0).
+
+    const FONT = '"PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+
+    function mapCoords(ox, oy, scale) {
+      const pt = (x, y) => ({ x: ox + x * scale, y: oy - y * scale });
+      return {
+        A: pt(1, 4),
+        B: pt(0, 0),
+        C: pt(5, 0),
+        D: pt(2, 3),
+        E: pt(1, 1.5),
+        F: pt(1, 0),
+        G: pt(2, 0)
+      };
+    }
+
+    function easeOutCubic(t) {
+      const clamped = Math.max(0, Math.min(1, t));
+      return 1 - (1 - clamped) ** 3;
+    }
+
+    function lerpPoint(p1, p2, t) {
+      return {
+        x: p1.x + (p2.x - p1.x) * t,
+        y: p1.y + (p2.y - p1.y) * t
+      };
+    }
+
+    function fillPolygon(ctx, pts, fillStyle) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.closePath();
+      ctx.fillStyle = fillStyle;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawTickMarks(ctx, p1, p2, count, color, length = 7, width = 2) {
+      const mx = (p1.x + p2.x) / 2;
+      const my = (p1.y + p2.y) / 2;
+      const dx = p2.x - p1.x;
+      const dy = p2.y - p1.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len;
+      const ny = dx / len;
+      const ux = dx / len;
+      const uy = dy / len;
+      const spacing = 5;
+
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineCap = 'round';
+      for (let i = 0; i < count; i++) {
+        const offset = (i - (count - 1) / 2) * spacing;
+        const cx = mx + ux * offset;
+        const cy = my + uy * offset;
+        ctx.beginPath();
+        ctx.moveTo(cx - nx * length, cy - ny * length);
+        ctx.lineTo(cx + nx * length, cy + ny * length);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawParallelArrows(ctx, p1, p2, color, count = 2) {
+      const mx = (p1.x + p2.x) / 2;
+      const my = (p1.y + p2.y) / 2;
+      const dx = p2.x - p1.x;
+      const dy = p2.y - p1.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const ux = dx / len;
+      const uy = dy / len;
+      const nx = -uy;
+      const ny = ux;
+      const size = 6;
+
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      for (let i = 0; i < count; i++) {
+        const offset = (i - (count - 1) / 2) * 7;
+        const cx = mx + ux * offset;
+        const cy = my + uy * offset;
+        ctx.beginPath();
+        ctx.moveTo(cx - ux * size + nx * size, cy - uy * size + ny * size);
+        ctx.lineTo(cx + ux * 2, cy + uy * 2);
+        ctx.lineTo(cx - ux * size - nx * size, cy - uy * size - ny * size);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawBracket(ctx, x1, x2, y, caption, color, highlighted = false, dir = 1) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = highlighted ? 2.4 : 1.5;
+      ctx.beginPath();
+      ctx.moveTo(x1, y - 6 * dir);
+      ctx.lineTo(x1, y + 6 * dir);
+      ctx.moveTo(x2, y - 6 * dir);
+      ctx.lineTo(x2, y + 6 * dir);
+      ctx.moveTo(x1, y);
+      ctx.lineTo(x2, y);
+      ctx.stroke();
+
+      ctx.font = `${highlighted ? 700 : 600} 20px ${FONT}`;
+      ctx.fillStyle = color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(caption, (x1 + x2) / 2, y + 20 * dir);
+      ctx.restore();
+    }
+
+    function drawPoint(tools, p, label, lx, ly, color, align = 'center', size = 21) {
+      tools.circle(p.x, p.y, 4.5, color, '#ffffff', 1.5);
+      tools.text(label, p.x + lx, p.y + ly, size, color, 700, align);
+    }
+
+    function drawPill(ctx, text, x, y, bg, border, textColor, size = 18) {
+      ctx.save();
+      ctx.font = `700 ${size}px ${FONT}`;
+      const metrics = ctx.measureText(text);
+      const w = metrics.width + 18;
+      const h = 30;
+      ctx.fillStyle = bg;
+      ctx.strokeStyle = border;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(x - w / 2, y - h / 2, w, h, 8);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = textColor;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, x, y + 1);
+      ctx.restore();
+    }
+
+    function drawScene(ctx, scene, progress, tools) {
+      const eased = easeOutCubic(progress);
+      const { ink, muted, accent, result, paper } = tools.colors;
+      const P = mapCoords(145, 298, 65);
+      const type = scene.type || 'setup';
+
+      // 1. Optional shaded focus triangles (drawn first, underneath lines)
+      if (type === 'triangleBDG') {
+        fillPolygon(ctx, [P.B, P.D, P.G], `rgba(23, 102, 91, ${0.12 * eased})`);
+      } else if (type === 'triangleCAF') {
+        fillPolygon(ctx, [P.C, P.A, P.F], `rgba(23, 102, 91, ${0.11 * eased})`);
+      } else if (type === 'verify') {
+        fillPolygon(ctx, [P.B, P.C, P.D], `rgba(156, 88, 30, ${0.10 * eased})`);
+      }
+
+      // 2. Base triangle ABC and given segments BD, AF
+      const baseColor = type === 'setup' ? ink : '#495b5f';
+      tools.line(P.A.x, P.A.y, P.B.x, P.B.y, baseColor, 2.5);
+      tools.line(P.A.x, P.A.y, P.C.x, P.C.y, baseColor, 2.5);
+      tools.line(P.B.x, P.B.y, P.C.x, P.C.y, baseColor, 2.5);
+      tools.line(P.B.x, P.B.y, P.D.x, P.D.y, baseColor, 2.2);
+      tools.line(P.A.x, P.A.y, P.F.x, P.F.y, baseColor, 2.2);
+
+      // 3. Auxiliary line DG (for steps after setup)
+      const showAux = ['auxiliary', 'triangleBDG', 'triangleCAF', 'combine'].includes(type);
+      if (showAux) {
+        const t = type === 'auxiliary' ? eased : 1;
+        const endPt = lerpPoint(P.D, P.G, t);
+        tools.line(P.D.x, P.D.y, endPt.x, endPt.y, accent, 2.8, [8, 5]);
+        if (t > 0.65) {
+          drawParallelArrows(ctx, P.A, P.F, accent, 2);
+          drawParallelArrows(ctx, P.D, P.G, accent, 2);
+        }
+      }
+
+      // 4. Step-specific highlights & annotations
+      // Always keep AD:DC and BE=ED clear when relevant
+      if (['setup', 'auxiliary', 'triangleCAF', 'verify'].includes(type)) {
+        const c = type === 'triangleCAF' ? accent : muted;
+        tools.text('1', (P.A.x + P.D.x) / 2 + 16, (P.A.y + P.D.y) / 2 - 10, 20, c, 700, 'center');
+        tools.text('3', (P.D.x + P.C.x) / 2 + 18, (P.D.y + P.C.y) / 2 - 10, 20, c, 700, 'center');
+      }
+
+      if (['setup', 'auxiliary', 'triangleBDG', 'verify'].includes(type)) {
+        const c = type === 'triangleBDG' ? accent : muted;
+        drawTickMarks(ctx, P.B, P.E, 1, c, 7, 2.2);
+        drawTickMarks(ctx, P.E, P.D, 1, c, 7, 2.2);
+      }
+
+      if (type === 'setup') {
+        tools.line(P.B.x, P.B.y, P.F.x, P.F.y, result, 4 * eased);
+        tools.line(P.F.x, P.F.y, P.C.x, P.C.y, result, 4 * eased);
+        drawBracket(ctx, P.B.x, P.F.x, P.B.y + 40, 'BF', result, true, 1);
+        drawBracket(ctx, P.F.x, P.C.x, P.B.y + 40, 'FC', result, true, 1);
+        drawPill(ctx, '求 BF : FC = ?', 595, 76, '#fdf6ee', result, result, 19);
+      }
+
+      if (type === 'auxiliary') {
+        if (eased > 0.5) {
+          drawPill(ctx, '作 DG ∥ AF', 585, 76, '#eef7f5', accent, accent, 19);
+        }
+      }
+
+      if (type === 'triangleBDG') {
+        tools.line(P.B.x, P.B.y, P.D.x, P.D.y, accent, 3);
+        tools.line(P.B.x, P.B.y, P.G.x, P.G.y, accent, 3);
+        tools.line(P.E.x, P.E.y, P.F.x, P.F.y, accent, 3.2);
+        drawTickMarks(ctx, P.B, P.F, 2, result, 7, 2.4);
+        drawTickMarks(ctx, P.F, P.G, 2, result, 7, 2.4);
+        if (eased > 0.4) {
+          drawBracket(ctx, P.B.x, P.F.x, P.B.y + 40, '1k', result, true, 1);
+          drawBracket(ctx, P.F.x, P.G.x, P.B.y + 40, '1k', result, true, 1);
+        }
+        drawPill(ctx, '△BDG 中：BF = FG', 575, 76, '#eef7f5', accent, accent, 19);
+      }
+
+      if (type === 'triangleCAF') {
+        tools.line(P.A.x, P.A.y, P.C.x, P.C.y, accent, 3);
+        tools.line(P.F.x, P.F.y, P.C.x, P.C.y, accent, 3);
+        tools.line(P.A.x, P.A.y, P.F.x, P.F.y, accent, 3);
+        if (eased > 0.4) {
+          drawBracket(ctx, P.F.x, P.G.x, P.B.y + 40, '1k', accent, true, 1);
+          drawBracket(ctx, P.G.x, P.C.x, P.B.y + 40, '3k', result, true, 1);
+        }
+        drawPill(ctx, '△CAF 中：FG : GC = 1 : 3', 565, 76, '#eef7f5', accent, accent, 19);
+      }
+
+      if (type === 'combine') {
+        tools.line(P.B.x, P.B.y, P.F.x, P.F.y, accent, 4.5);
+        tools.line(P.F.x, P.F.y, P.C.x, P.C.y, result, 4.5);
+        drawBracket(ctx, P.B.x, P.F.x, P.B.y + 40, '1k', accent, true, 1);
+        drawBracket(ctx, P.F.x, P.G.x, P.B.y + 40, '1k', muted, false, 1);
+        drawBracket(ctx, P.G.x, P.C.x, P.B.y + 40, '3k', muted, false, 1);
+        if (eased > 0.35) {
+          drawBracket(ctx, P.F.x, P.C.x, P.B.y + 82, 'FC = 4k', result, true, 1);
+        }
+        drawPill(ctx, 'BF : FC = 1 : 4', 585, 76, '#fdf6ee', result, result, 20);
+      }
+
+      if (type === 'verify') {
+        tools.line(P.B.x, P.B.y, P.C.x, P.C.y, result, 3.2);
+        tools.line(P.C.x, P.C.y, P.D.x, P.D.y, result, 3.2);
+        tools.line(P.D.x, P.D.y, P.B.x, P.B.y, result, 3.2);
+        tools.line(P.A.x, P.A.y, P.F.x, P.F.y, accent, 3.5);
+        drawBracket(ctx, P.B.x, P.F.x, P.B.y + 40, '1', result, true, 1);
+        drawBracket(ctx, P.F.x, P.C.x, P.B.y + 40, '4', result, true, 1);
+        drawPill(ctx, '△BCD 與截線 A-E-F', 575, 76, '#fdf6ee', result, result, 19);
+      }
+
+      // 5. Points & Labels (drawn last so always crisp)
+      drawPoint(tools, P.A, 'A', 0, -18, ink);
+      drawPoint(tools, P.B, 'B', -18, 6, ink, 'right');
+      drawPoint(tools, P.C, 'C', 18, 6, ink, 'left');
+      drawPoint(tools, P.D, 'D', 16, -8, ink, 'left');
+      drawPoint(tools, P.E, 'E', -16, -4, ink, 'right');
+      drawPoint(tools, P.F, 'F', 0, 20, type === 'combine' || type === 'setup' ? result : ink);
+      if (showAux) {
+        drawPoint(tools, P.G, 'G', 0, 20, accent);
+      }
+    }
+
+    function drawExamScene(ctx, scene, tools) {
+      const { ink, muted } = tools.colors;
+      const P = mapCoords(230, 192, 42);
+
+      // Base triangle and given lines
+      tools.line(P.A.x, P.A.y, P.B.x, P.B.y, ink, 1.8);
+      tools.line(P.A.x, P.A.y, P.C.x, P.C.y, ink, 1.8);
+      tools.line(P.B.x, P.B.y, P.C.x, P.C.y, ink, 1.8);
+      tools.line(P.B.x, P.B.y, P.D.x, P.D.y, ink, 1.5);
+      tools.line(P.A.x, P.A.y, P.F.x, P.F.y, ink, 1.5);
+
+      // Auxiliary dashed line DG // AF
+      tools.line(P.D.x, P.D.y, P.G.x, P.G.y, ink, 1.6, [5, 4]);
+      drawParallelArrows(ctx, P.A, P.F, ink, 1);
+      drawParallelArrows(ctx, P.D, P.G, ink, 1);
+
+      // Given marks: AD:DC = 1:3 and BE = ED
+      tools.text('1', (P.A.x + P.D.x) / 2 + 12, (P.A.y + P.D.y) / 2 - 7, 15, muted, 600, 'center');
+      tools.text('3', (P.D.x + P.C.x) / 2 + 14, (P.D.y + P.C.y) / 2 - 7, 15, muted, 600, 'center');
+      drawTickMarks(ctx, P.B, P.E, 1, ink, 5, 1.5);
+      drawTickMarks(ctx, P.E, P.D, 1, ink, 5, 1.5);
+
+      // Points and labels
+      const pts = [
+        ['A', P.A, 0, -14, 'center'],
+        ['B', P.B, -14, 4, 'right'],
+        ['C', P.C, 14, 4, 'left'],
+        ['D', P.D, 12, -5, 'left'],
+        ['E', P.E, -12, -3, 'right'],
+        ['F', P.F, 0, 15, 'center'],
+        ['G', P.G, 0, 15, 'center']
+      ];
+      for (const [name, p, lx, ly, align] of pts) {
+        tools.circle(p.x, p.y, 3, ink);
+        tools.text(name, p.x + lx, p.y + ly, 16, ink, 700, align);
+      }
+    }
+
+    function renderDiagram(step, progress) {
+      const width = 760;
+      const height = 420;
+      const context = prepareCanvas(elements.diagram, width, height, palette.paper, lesson.grid !== false);
+      context.save();
+      drawScene(context, step.diagram, progress, drawingTools(context, width, height, palette));
+      context.restore();
+    }
+
+    function renderExam() {
+      const exam = lesson.exam;
+      if (exam.diagram) {
+        elements.examFigure.hidden = false;
+        elements.examDiagram.setAttribute('aria-label', exam.diagramDescription);
+        elements.examCaption.textContent = exam.diagramCaption || '';
+        elements.examCaption.hidden = !exam.diagramCaption;
+        const width = 760;
+        const height = 220;
+        const context = prepareCanvas(elements.examDiagram, width, height, monochrome.paper);
+        context.save();
+        drawExamScene(context, exam.diagram, drawingTools(context, width, height, monochrome));
+        context.restore();
+      }
+      elements.examItems.replaceChildren(...exam.items.map((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'exam-item';
+        if (index === exam.items.length - 1) row.classList.add('final');
+        if (item.text) {
+          const text = document.createElement('span');
+          text.textContent = item.text;
+          row.append(text);
+        }
+        if (item.formula) row.append(makeMath(item.formula, 'inline'));
+        return row;
+      }));
+    }
+
+    for (const entry of lesson.legend || []) {
+      const item = document.createElement('span');
+      const swatch = document.createElement('i');
+      swatch.className = 'legend-line';
+      swatch.style.backgroundColor = entry.color;
+      swatch.setAttribute('aria-hidden', 'true');
+      item.append(swatch, document.createTextNode(entry.label));
+      elements.legendTypes.append(item);
+    }
+
+    let totalDuration = 0;
+    const starts = steps.map(step => {
+      const start = totalDuration;
+      totalDuration += step.duration;
+      return start;
+    });
+    let currentTime = 0;
+    let currentIndex = 0;
+    let playing = false;
+    let lastFrame = 0;
+    let manualAnimationStart = null;
+    let frameRequest = 0;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const stepButtons = steps.map((step, index) => {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'step-button';
+      const number = document.createElement('span');
+      number.className = 'step-number'; number.textContent = index + 1;
+      const name = document.createElement('span');
+      name.className = 'step-label'; name.textContent = step.short;
+      button.append(number, name);
+      button.addEventListener('click', () => selectStep(index));
+      item.append(button); elements.stepList.append(item);
+      return button;
+    });
+
+    function stepAt(time) {
+      for (let index = starts.length - 1; index >= 0; index--) {
+        if (time >= starts[index]) return index;
+      }
+      return 0;
+    }
+
+    function renderStep() {
+      const step = steps[currentIndex];
+      const final = currentIndex === steps.length - 1;
+      elements.stepCount.textContent = `步驟 ${currentIndex + 1} / ${steps.length}`;
+      elements.stepCounter.textContent = `${currentIndex + 1} / ${steps.length}`;
+      elements.stepTitle.textContent = step.title;
+      elements.stepTag.textContent = step.tag || '';
+      elements.stepTag.hidden = !step.tag;
+      elements.formulaGroup.hidden = step.formulas.length === 0;
+      elements.formulas.replaceChildren(...step.formulas.map((formula, index) => {
+        const row = document.createElement('div');
+        row.className = 'formula';
+        if (final && index === step.formulas.length - 1) row.classList.add('emphasis');
+        row.append(makeMath(formula));
+        return row;
+      }));
+      elements.stepReason.textContent = step.reason;
+      elements.stepResult.textContent = step.result || '';
+      elements.stepResult.hidden = !step.result;
+      elements.examLink.hidden = !final;
+      elements.diagramCaption.textContent = step.caption || lesson.diagramCaption || '';
+      elements.diagramLegend.hidden = !elements.diagramCaption.textContent && !elements.legendTypes.childElementCount;
+      elements.announcement.textContent = `${step.title}。${step.description}`;
+      elements.diagram.setAttribute('aria-label', step.description);
+      for (const [index, button] of stepButtons.entries()) {
+        button.classList.toggle('is-past', index < currentIndex);
+        if (index === currentIndex) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
+      }
+      elements.previous.disabled = currentIndex === 0;
+      elements.next.disabled = final;
+    }
+
+    function timeLabel(seconds) {
+      const whole = Math.floor(seconds);
+      return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
+    }
+
+    function renderTransport() {
+      const finished = currentTime >= totalDuration;
+      elements.timeline.value = currentTime;
+      elements.timeDisplay.textContent = `${timeLabel(currentTime)} / ${timeLabel(totalDuration)}`;
+      elements.playIcon.textContent = playing ? 'Ⅱ' : finished ? '↻' : '▶';
+      elements.playLabel.textContent = playing ? '暫停' : finished ? '重新播放' : '自動播放';
+      elements.play.setAttribute('aria-label', elements.playLabel.textContent);
+    }
+
+    function setTime(time) {
+      currentTime = Math.max(0, Math.min(totalDuration, time));
+      const index = stepAt(currentTime);
+      if (index !== currentIndex) {
+        currentIndex = index;
+        renderStep();
+      }
+      renderTransport();
+    }
+
+    function selectStep(index) {
+      if (index < 0 || index >= steps.length) return;
+      playing = false;
+      manualAnimationStart = performance.now();
+      setTime(starts[index]);
+      scheduleFrame();
+    }
+
+    function scheduleFrame() {
+      if (!frameRequest) frameRequest = requestAnimationFrame(frame);
+    }
+
+    function frame(now) {
+      frameRequest = 0;
+      if (playing) {
+        setTime(currentTime + Math.max(0, now - lastFrame) / 1000);
+        lastFrame = now;
+        if (currentTime >= totalDuration) { playing = false; renderTransport(); }
+      }
+      const step = steps[currentIndex];
+      const elapsed = manualAnimationStart === null ? currentTime - starts[currentIndex] : (now - manualAnimationStart) / 1000;
+      const animation = step.animationDuration ?? Math.min(.65, step.duration);
+      const progress = reducedMotion.matches || animation === 0 ? 1 : Math.max(0, Math.min(1, elapsed / animation));
+      renderDiagram(step, progress);
+      if (playing || (manualAnimationStart !== null && progress < 1)) scheduleFrame();
+    }
+
+    function togglePlayback() {
+      manualAnimationStart = null;
+      if (playing) {
+        playing = false;
+      } else {
+        if (currentTime >= totalDuration) setTime(0);
+        lastFrame = performance.now();
+        playing = true;
+      }
+      renderTransport();
+      scheduleFrame();
+    }
+
+    elements.previous.addEventListener('click', () => selectStep(currentIndex - 1));
+    elements.next.addEventListener('click', () => selectStep(currentIndex + 1));
+    elements.play.addEventListener('click', togglePlayback);
+    elements.timeline.addEventListener('input', () => {
+      playing = false; manualAnimationStart = null;
+      setTime(Number(elements.timeline.value)); scheduleFrame();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.target.matches('input, a, [contenteditable]')) return;
+      if (event.key === 'ArrowLeft') selectStep(currentIndex - 1);
+      else if (event.key === 'ArrowRight') selectStep(currentIndex + 1);
+      else if (event.code === 'Space' && !event.target.matches('button')) togglePlayback();
+      else return;
+      event.preventDefault();
+    });
+
+    elements.timeline.max = totalDuration;
+    renderStep(); renderTransport(); renderDiagram(steps[0], 1); renderExam();
+  </script>
+</body>
+</html>

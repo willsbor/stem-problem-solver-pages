@@ -1,0 +1,7 @@
+{
+  "subject": "math",
+  "slug": "triangle-segment-ratio-midpoint",
+  "title": "三角形邊長比與中點截線",
+  "description": "利用輔助平行線與平行線截比例線段性質，逐步求出 △ABC 底邊上的線段比 BF : FC。",
+  "createdAt": "2026-12-18T05:21:15.994Z"
+}
