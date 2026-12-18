@@ -1,0 +1,210 @@
+{
+  "subject": "physics",
+  "slug": "three-point-coulomb-force",
+  "title": "三點電荷的庫侖力",
+  "topic": "靜電學",
+  "description": "三個等距點分別帶 +8、−2、+4 電荷，逐步求庫侖力與合力大小比。",
+  "question": "在一直線上有 A、B、C 三個等距的點，電荷量分別為 +8、−2、+4。求三點所受庫侖合力的比值。",
+  "note": "此題假設三點視為點電荷，忽略其他作用力。電荷以共同單位 q₀ 表示，相鄰距離為 d。",
+  "legend": [
+    {
+      "label": "作用力",
+      "color": "#17665b"
+    },
+    {
+      "label": "合力",
+      "color": "#9c581e"
+    }
+  ],
+  "diagramCaption": "箭頭長度代表力的大小",
+  "steps": [
+    {
+      "title": "讀題，建立座標",
+      "short": "讀題與座標",
+      "tag": "已知條件",
+      "duration": 5,
+      "diagram": {
+        "type": "setup"
+      },
+      "formulas": [
+        "<msub><mi>q</mi><mi>A</mi></msub><mo>=</mo><mo>+</mo><mn>8</mn><msub><mi>q</mi><mn>0</mn></msub>",
+        "<msub><mi>q</mi><mi>B</mi></msub><mo>=</mo><mo>−</mo><mn>2</mn><msub><mi>q</mi><mn>0</mn></msub>",
+        "<msub><mi>q</mi><mi>C</mi></msub><mo>=</mo><mo>+</mo><mn>4</mn><msub><mi>q</mi><mn>0</mn></msub>",
+        "<mi>AB</mi><mo>=</mo><mi>BC</mi><mo>=</mo><mi>d</mi>"
+      ],
+      "reason": "將 A、B、C 由左至右排列。用 d 代表相鄰距離，因此 A 到 C 的距離是 2d。指定向右為正方向，向左為負方向。",
+      "description": "A 為正 8，B 為負 2，C 為正 4。A、B 和 B、C 的距離均為 d，向右為正。"
+    },
+    {
+      "title": "找出庫侖力的計算方式",
+      "short": "庫侖定律",
+      "tag": "公式",
+      "duration": 6,
+      "diagram": {
+        "type": "law"
+      },
+      "formulas": [
+        "<mi>F</mi><mo>=</mo><mi>k</mi><mfrac><mrow><mrow><mo>|</mo><msub><mi>q</mi><mi>i</mi></msub><msub><mi>q</mi><mi>j</mi></msub><mo>|</mo></mrow></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac>",
+        "<msub><mi>F</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mi>k</mi><msup><msub><mi>q</mi><mn>0</mn></msub><mn>2</mn></msup></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac>"
+      ],
+      "reason": "力的大小與兩電荷量乘積的絕對值成正比，與距離平方成反比。異號電荷互相吸引，同號電荷互相排斥。令 F₀ 為共同的力單位，可以直接比較大小。",
+      "description": "標示兩組相鄰距離 d，以及 A 到 C 的距離 2d。"
+    },
+    {
+      "title": "A 與 B 互相吸引",
+      "short": "A、B 作用力",
+      "tag": "異號相吸",
+      "duration": 5,
+      "diagram": {
+        "type": "pair",
+        "pair": "AB"
+      },
+      "formulas": [
+        "<mi>F</mi><mo>=</mo><mi>k</mi><mfrac><mrow><mrow><mo>|</mo><mrow><mo>(</mo><mo>+</mo><mn>8</mn><msub><mi>q</mi><mn>0</mn></msub><mo>)</mo></mrow><mrow><mo>(</mo><mo>−</mo><mn>2</mn><msub><mi>q</mi><mn>0</mn></msub><mo>)</mo></mrow><mo>|</mo></mrow></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac>",
+        "<mi>F</mi><mo>=</mo><mn>16</mn><msub><mi>F</mi><mn>0</mn></msub>"
+      ],
+      "reason": "A 帶正電、B 帶負電，兩者相互吸引，距離為 d。因此 B 對 A 的力向右，A 對 B 的力向左，大小相同。",
+      "result": "A 受 +16F₀，B 受 −16F₀",
+      "description": "A 上向右的力為 16F₀，B 上向左的力為 16F₀。"
+    },
+    {
+      "title": "B 與 C 互相吸引",
+      "short": "B、C 作用力",
+      "tag": "異號相吸",
+      "duration": 5,
+      "diagram": {
+        "type": "pair",
+        "pair": "BC"
+      },
+      "formulas": [
+        "<mi>F</mi><mo>=</mo><mi>k</mi><mfrac><mrow><mrow><mo>|</mo><mrow><mo>(</mo><mo>−</mo><mn>2</mn><msub><mi>q</mi><mn>0</mn></msub><mo>)</mo></mrow><mrow><mo>(</mo><mo>+</mo><mn>4</mn><msub><mi>q</mi><mn>0</mn></msub><mo>)</mo></mrow><mo>|</mo></mrow></mrow><mrow><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac>",
+        "<mi>F</mi><mo>=</mo><mn>8</mn><msub><mi>F</mi><mn>0</mn></msub>"
+      ],
+      "reason": "B 帶負電、C 帶正電，兩者同樣相吸，距離也為 d。C 對 B 的力向右，B 對 C 的力向左。",
+      "result": "B 受 +8F₀，C 受 −8F₀",
+      "description": "B 上向右的力為 8F₀，C 上向左的力為 8F₀。"
+    },
+    {
+      "title": "A 與 C 互相排斥",
+      "short": "A、C 作用力",
+      "tag": "同號相斥",
+      "duration": 6,
+      "diagram": {
+        "type": "pair",
+        "pair": "AC"
+      },
+      "formulas": [
+        "<mi>F</mi><mo>=</mo><mi>k</mi><mfrac><mrow><mrow><mo>|</mo><mrow><mo>(</mo><mo>+</mo><mn>8</mn><msub><mi>q</mi><mn>0</mn></msub><mo>)</mo></mrow><mrow><mo>(</mo><mo>+</mo><mn>4</mn><msub><mi>q</mi><mn>0</mn></msub><mo>)</mo></mrow><mo>|</mo></mrow></mrow><mrow><msup><mrow><mo>(</mo><mn>2</mn><mi>d</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac>",
+        "<mi>F</mi><mo>=</mo><mfrac><mrow><mn>32</mn></mrow><mrow><mn>4</mn></mrow></mfrac><msub><mi>F</mi><mn>0</mn></msub><mo>=</mo><mn>8</mn><msub><mi>F</mi><mn>0</mn></msub>"
+      ],
+      "reason": "A 與 C 都帶正電，所以彼此排斥。兩者距離為 2d，分母變成 4d²，因此力的大小為 8F₀。",
+      "result": "A 受 −8F₀，C 受 +8F₀",
+      "description": "A 上向左的排斥力為 8F₀，C 上向右的排斥力為 8F₀，兩者相距 2d。"
+    },
+    {
+      "title": "將 A 所受的兩個力相加",
+      "short": "計算 A 的合力",
+      "tag": "合力 A",
+      "duration": 5,
+      "diagram": {
+        "type": "net",
+        "focus": "A"
+      },
+      "formulas": [
+        "<msub><mi>F</mi><mi>A</mi></msub><mo>=</mo><mrow><mo>(</mo><mo>+</mo><mn>16</mn><mo>−</mo><mn>8</mn><mo>)</mo></mrow><msub><mi>F</mi><mn>0</mn></msub>",
+        "<msub><mi>F</mi><mi>A</mi></msub><mo>=</mo><mo>+</mo><mn>8</mn><msub><mi>F</mi><mn>0</mn></msub>"
+      ],
+      "reason": "B 吸引 A 向右，C 排斥 A 向左。兩力方向相反，所以將帶有正負號的力相加，合力指向較大的作用力。",
+      "result": "A 的合力向右，大小 8F₀",
+      "description": "A 受到 B 向右 16F₀ 及 C 向左 8F₀，淨力向右 8F₀。"
+    },
+    {
+      "title": "將 B 所受的兩個力相加",
+      "short": "計算 B 的合力",
+      "tag": "合力 B",
+      "duration": 5,
+      "diagram": {
+        "type": "net",
+        "focus": "B"
+      },
+      "formulas": [
+        "<msub><mi>F</mi><mi>B</mi></msub><mo>=</mo><mrow><mo>(</mo><mo>−</mo><mn>16</mn><mo>+</mo><mn>8</mn><mo>)</mo></mrow><msub><mi>F</mi><mn>0</mn></msub>",
+        "<msub><mi>F</mi><mi>B</mi></msub><mo>=</mo><mo>−</mo><mn>8</mn><msub><mi>F</mi><mn>0</mn></msub>"
+      ],
+      "reason": "A 吸引 B 向左，C 吸引 B 向右。A 的吸引力較大，合力向左。",
+      "result": "B 的合力向左，大小 8F₀",
+      "description": "B 受到 A 向左 16F₀ 及 C 向右 8F₀，淨力向左 8F₀。"
+    },
+    {
+      "title": "C 的兩個力恰好抵消",
+      "short": "計算 C 的合力",
+      "tag": "合力 C",
+      "duration": 5,
+      "diagram": {
+        "type": "net",
+        "focus": "C"
+      },
+      "formulas": [
+        "<msub><mi>F</mi><mi>C</mi></msub><mo>=</mo><mrow><mo>(</mo><mo>−</mo><mn>8</mn><mo>+</mo><mn>8</mn><mo>)</mo></mrow><msub><mi>F</mi><mn>0</mn></msub>",
+        "<msub><mi>F</mi><mi>C</mi></msub><mo>=</mo><mn>0</mn>"
+      ],
+      "reason": "B 吸引 C 向左，A 排斥 C 向右。兩個力的大小相等、方向相反，合力為零。",
+      "result": "C 的合力為 0",
+      "description": "C 受到 B 向左 8F₀ 及 A 向右 8F₀，合力為零。"
+    },
+    {
+      "title": "比較三點的合力大小",
+      "short": "答案與驗算",
+      "tag": "最終答案",
+      "duration": 7,
+      "diagram": {
+        "type": "summary"
+      },
+      "formulas": [
+        "<mrow><mo>|</mo><msub><mi>F</mi><mi>A</mi></msub><mo>|</mo></mrow><mo>:</mo><mrow><mo>|</mo><msub><mi>F</mi><mi>B</mi></msub><mo>|</mo></mrow><mo>:</mo><mrow><mo>|</mo><msub><mi>F</mi><mi>C</mi></msub><mo>|</mo></mrow>",
+        "<mo>=</mo><mn>8</mn><mo>:</mo><mn>8</mn><mo>:</mo><mn>0</mn>",
+        "<mo>=</mo><mn>1</mn><mo>:</mo><mn>1</mn><mo>:</mo><mn>0</mn>"
+      ],
+      "reason": "三點合力的大小比為 1：1：0。若保留方向，帶正負號的比為 +1：−1：0。驗算時三點的內力總和為 +8F₀ − 8F₀ + 0 = 0，符合牛頓第三運動定律。",
+      "result": "A 向右、B 向左、C 合力為零",
+      "description": "A 的合力向右 8F₀，B 的合力向左 8F₀，C 的合力為零。大小比 1 比 1 比 0。"
+    }
+  ],
+  "exam": {
+    "diagram": {
+      "type": "all-forces"
+    },
+    "diagramDescription": "單一直線上 A、B、C 依序排列，相鄰距離 d。A 的箭頭向左 8、向右 16，B 向左 16、向右 8，C 向左 8、向右 8。力的單位為 F₀。",
+    "diagramCaption": "每點畫兩個作用力箭頭，數值以 F₀ 為單位；相鄰距離皆為 d。",
+    "items": [
+      {
+        "text": "向右為正。令",
+        "formula": "<msub><mi>F</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mi>k</mi><msup><msub><mi>q</mi><mn>0</mn></msub><mn>2</mn></msup></mrow><msup><mi>d</mi><mn>2</mn></msup></mfrac>"
+      },
+      {
+        "text": "兩兩作用力大小",
+        "formula": "<msub><mi>F</mi><mi>AB</mi></msub><mo>=</mo><mn>8</mn><mo>×</mo><mn>2</mn><msub><mi>F</mi><mn>0</mn></msub><mo>=</mo><mn>16</mn><msub><mi>F</mi><mn>0</mn></msub>"
+      },
+      {
+        "formula": "<msub><mi>F</mi><mi>BC</mi></msub><mo>=</mo><mn>2</mn><mo>×</mo><mn>4</mn><msub><mi>F</mi><mn>0</mn></msub><mo>=</mo><mn>8</mn><msub><mi>F</mi><mn>0</mn></msub>"
+      },
+      {
+        "formula": "<msub><mi>F</mi><mi>AC</mi></msub><mo>=</mo><mfrac><mrow><mn>8</mn><mo>×</mo><mn>4</mn></mrow><msup><mn>2</mn><mn>2</mn></msup></mfrac><msub><mi>F</mi><mn>0</mn></msub><mo>=</mo><mn>8</mn><msub><mi>F</mi><mn>0</mn></msub>"
+      },
+      {
+        "text": "各點合力",
+        "formula": "<msub><mi>F</mi><mi>A</mi></msub><mo>=</mo><mo>(</mo><mn>16</mn><mo>−</mo><mn>8</mn><mo>)</mo><msub><mi>F</mi><mn>0</mn></msub><mo>=</mo><mo>+</mo><mn>8</mn><msub><mi>F</mi><mn>0</mn></msub>"
+      },
+      {
+        "formula": "<msub><mi>F</mi><mi>B</mi></msub><mo>=</mo><mo>(</mo><mo>−</mo><mn>16</mn><mo>+</mo><mn>8</mn><mo>)</mo><msub><mi>F</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>8</mn><msub><mi>F</mi><mn>0</mn></msub>"
+      },
+      {
+        "formula": "<msub><mi>F</mi><mi>C</mi></msub><mo>=</mo><mo>(</mo><mo>−</mo><mn>8</mn><mo>+</mo><mn>8</mn><mo>)</mo><msub><mi>F</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn>"
+      },
+      {
+        "text": "答（A 向右、B 向左、C 合力為零）",
+        "formula": "<mo>|</mo><msub><mi>F</mi><mi>A</mi></msub><mo>|</mo><mo>:</mo><mo>|</mo><msub><mi>F</mi><mi>B</mi></msub><mo>|</mo><mo>:</mo><mo>|</mo><msub><mi>F</mi><mi>C</mi></msub><mo>|</mo><mo>=</mo><mn>1</mn><mo>:</mo><mn>1</mn><mo>:</mo><mn>0</mn>"
+      }
+    ]
+  }
+}
