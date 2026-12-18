@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ee">
+  <title>三點電荷的庫侖力｜解題實驗室</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ee;
+      --surface: #fffefa;
+      --ink: #182e32;
+      --muted: #586a68;
+      --line: #dce2d9;
+      --accent: #17665b;
+      --accent-light: #e3efe8;
+      --result: #9c581e;
+      --positive: #b94e3d;
+      --negative: #286781;
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-synthesis: none;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.65; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; opacity: .42; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #b27629; outline-offset: 3px; }
+    .shell { max-width: 1320px; margin: 0 auto; padding: 0 40px; }
+    .masthead { border-bottom: 1px solid var(--line); }
+    .masthead .shell { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+    .brand { display: flex; gap: 12px; align-items: center; font-size: 19px; font-weight: 750; letter-spacing: .025em; }
+    .brand-mark { display: flex; align-items: center; justify-content: space-around; width: 37px; height: 26px; position: relative; }
+    .brand-mark::before { content: ""; position: absolute; left: 5px; right: 5px; height: 2px; background: var(--accent); }
+    .brand-mark i { z-index: 1; border: 2px solid var(--accent); width: 9px; height: 9px; border-radius: 50%; background: var(--paper); }
+    .brand-mark i:nth-child(2) { background: var(--accent); }
+    .subject { color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .045em; }
+    main { padding-top: 32px !important; padding-bottom: 48px !important; }
+    .question { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 27px; }
+    .question-text { max-width: 850px; }
+    .eyebrow { color: var(--accent); font-size: 12px; font-weight: 750; letter-spacing: .13em; margin: 0 0 7px; }
+    h1 { font-size: clamp(29px, 3.3vw, 46px); font-weight: 760; letter-spacing: -.04em; line-height: 1.2; margin: 0 0 13px; }
+    .problem { font-size: 16px; color: var(--muted); margin: 0; }
+    .charge-key { display: flex; gap: 12px; flex-shrink: 0; padding-bottom: 2px; }
+    .charge-key span { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .charge-key b { display: grid; place-items: center; font: 700 16px/1 sans-serif; width: 22px; height: 22px; border-radius: 50%; color: white; }
+    .charge-key .positive { background: var(--positive); }
+    .charge-key .negative { background: var(--negative); }
+    .workspace { display: grid; grid-template-columns: 252px minmax(0, 1fr); gap: 23px; align-items: start; grid-template-areas: "steps stage"; }
+    .step-panel { grid-area: steps; min-width: 0; }
+    .panel-heading { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 12px; }
+    .panel-heading h2 { margin: 0; font-size: 16px; }
+    .panel-heading span { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .step-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 5px; }
+    .step-button { width: 100%; display: flex; gap: 12px; align-items: center; border: 1px solid transparent; text-align: left; background: transparent; color: var(--ink); padding: 10px 12px; min-height: 53px; border-radius: 9px; transition: background .15s ease, border .15s ease; }
+    .step-button:hover { background: #eeefe8; }
+    .step-button[aria-current="step"] { background: var(--accent-light); border-color: #b7d4c5; font-weight: 700; color: #155548; }
+    .step-number { display: grid; place-items: center; font-size: 13px; font-weight: 650; color: var(--muted); flex: none; width: 27px; height: 27px; border-radius: 50%; border: 1px solid #cdd7ce; font-variant-numeric: tabular-nums; }
+    .step-button[aria-current="step"] .step-number { background: var(--accent); border-color: var(--accent); color: white; }
+    .step-button.is-past .step-number { border-color: transparent; color: var(--accent); background: #e3e9df; }
+    .step-label { overflow-wrap: anywhere; font-size: 14px; }
+    .keyboard-note { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+    .keyboard-note kbd { display: inline-block; padding: 0 5px; min-width: 22px; text-align: center; border-radius: 4px; border: 1px solid #ccd3cc; background: var(--surface); font-family: inherit; }
+    .lesson { grid-area: stage; background: var(--surface); border: 1px solid #d7dfd5; border-radius: 17px; min-width: 0; overflow: hidden; box-shadow: 0 8px 25px #1b392807; }
+    .lesson-heading { display: flex; gap: 18px; align-items: flex-start; justify-content: space-between; padding: 24px 27px 17px; }
+    .lesson-heading h2 { font-size: clamp(21px, 2.5vw, 30px); line-height: 1.3; letter-spacing: -.025em; margin: 3px 0 0; }
+    .step-count { font-size: 12px; color: var(--accent); font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: .035em; margin: 0; }
+    .step-tag { color: var(--accent); border: 1px solid #c6d9ca; background: #f2f7f0; border-radius: 5px; font-size: 12px; font-weight: 650; padding: 4px 9px; flex-shrink: 0; margin-top: 3px; }
+    .diagram { margin: 0 27px; border: 1px solid #dce4d9; border-radius: 12px; overflow: hidden; background: #f6f8f2; }
+    canvas { display: block; width: 100%; height: auto; }
+    .legend { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 27px; padding: 10px 0; color: var(--muted); font-size: 12px; }
+    .legend-types { display: flex; gap: 16px; }
+    .legend-line { display: inline-block; width: 22px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 5px; background: var(--accent); }
+    .legend-line.net { background: var(--result); }
+    .derivation { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); margin: 1px 27px 22px; border-top: 1px solid var(--line); padding-top: 16px; gap: 25px; }
+    .section-label { display: block; color: var(--muted); font-size: 12px; font-weight: 650; letter-spacing: .04em; margin: 0 0 7px; }
+    .formulas { display: grid; gap: 9px; }
+    .formula { color: var(--ink); font-size: clamp(23px, 2.4vw, 32px); min-width: 0; }
+    .formula math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; font-size: 1em; text-align: left; }
+    .formula.emphasis { color: var(--result); }
+    .reason { color: #405856; font-size: 14px; margin: 0; line-height: 1.8; }
+    .answer { padding: 8px 11px; border-radius: 7px; margin-top: 9px; color: #744315; background: #f7eddf; font-size: 13px; font-weight: 700; }
+    .transport { border-top: 1px solid var(--line); background: #fbfcf8; padding: 16px 27px 19px; }
+    .timeline { display: flex; gap: 13px; align-items: center; margin-bottom: 14px; }
+    .timeline input { width: 100%; min-width: 0; cursor: pointer; accent-color: var(--accent); height: 18px; margin: 0; }
+    .time { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .controls { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+    .control { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid #cbd9cb; background: var(--surface); color: var(--ink); border-radius: 8px; padding: 9px 16px; min-height: 43px; font-size: 14px; font-weight: 650; white-space: nowrap; transition: background .15s ease; }
+    .control:not(:disabled):hover { background: var(--accent-light); }
+    .play { color: var(--accent); border-color: #a7c2b4; }
+    .next { background: var(--accent); border-color: var(--accent); color: white; }
+    .next:not(:disabled):hover { background: #105648; }
+    .button-icon { font-size: 15px; line-height: 1; }
+    .play .button-icon { font-size: 12px; min-width: 15px; }
+    .source-note { color: var(--muted); font-size: 12px; margin: 17px 0 0; }
+    .screen-reader-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 1000px) {
+      .shell { padding-inline: 25px; }
+      .workspace { grid-template-columns: 205px minmax(0, 1fr); gap: 16px; }
+      .charge-key { display: none; }
+      .lesson-heading { padding-inline: 20px; }
+      .diagram, .legend, .derivation { margin-inline: 20px; }
+      .transport { padding-inline: 20px; }
+      .derivation { gap: 17px; }
+    }
+    @media (min-width: 1100px) {
+      .lesson-content { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(255px, 1fr); gap: 20px; padding: 0 27px 22px; align-items: start; }
+      .diagram, .legend { margin-inline: 0; }
+      .derivation { grid-template-columns: minmax(0, 1fr); gap: 22px; border-top: 0; border-left: 1px solid var(--line); margin: 0; padding: 1px 0 0 20px; align-content: start; }
+      .formula { font-size: clamp(22px, 1.9vw, 28px); }
+    }
+    @media (min-width: 721px) and (max-width: 900px) {
+      .derivation { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .shell { padding-inline: 16px; }
+      .masthead .shell { min-height: 54px; }
+      .brand { font-size: 17px; gap: 7px; }
+      .brand-mark { width: 29px; }
+      .subject { font-size: 12px; letter-spacing: 0; }
+      main { padding-top: 22px !important; }
+      .question { margin-bottom: 20px; }
+      .problem { font-size: 14px; line-height: 1.7; }
+      .workspace { grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage" "steps"; gap: 25px; }
+      .lesson { border-radius: 12px; }
+      .lesson-heading { padding: 17px 16px 13px; }
+      .diagram, .legend, .derivation { margin-inline: 12px; }
+      .legend { gap: 4px; font-size: 11px; }
+      .legend-types { gap: 10px; }
+      .derivation { grid-template-columns: minmax(0, 1fr); gap: 15px; padding-top: 13px; margin-bottom: 17px; }
+      .formula { font-size: 25px; }
+      .transport { padding: 13px 12px 15px; }
+      .control { padding-inline: 11px; font-size: 13px; gap: 5px; }
+      .controls { gap: 6px; }
+      .step-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+      .step-button { padding: 8px 6px; gap: 8px; }
+      .step-label { font-size: 13px; }
+      .keyboard-note { display: none; }
+    }
+    @media (max-width: 360px) {
+      .formula { font-size: 23px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>解題實驗室</div>
+      <div class="subject">物理 / 靜電學</div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="question" aria-labelledby="problem-title">
+      <div class="question-text">
+        <p class="eyebrow">互動解題</p>
+        <h1 id="problem-title">三點電荷的庫侖力</h1>
+        <p class="problem">在一直線上有 A、B、C 三個等距的點，電荷量分別為 +8、−2、+4。求三點所受庫侖合力的比值。</p>
+      </div>
+      <div class="charge-key" aria-label="電荷符號圖例">
+        <span><b class="positive">+</b> 正電荷</span>
+        <span><b class="negative">−</b> 負電荷</span>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <article class="lesson" aria-label="互動解題畫面">
+        <div class="lesson-heading">
+          <div><p class="step-count" id="stepCount"></p><h2 id="stepTitle"></h2></div>
+          <span class="step-tag" id="stepTag"></span>
+        </div>
+
+        <div class="lesson-content">
+          <div class="visual">
+            <figure class="diagram">
+              <canvas id="diagram" width="1520" height="840" role="img" aria-label="三點電荷排列圖"></canvas>
+            </figure>
+            <div class="legend">
+              <div class="legend-types"><span><i class="legend-line"></i>作用力</span><span><i class="legend-line net"></i>合力</span></div>
+              <span>箭頭長度代表力的大小</span>
+            </div>
+          </div>
+          <div class="derivation">
+            <div>
+              <span class="section-label">列式與計算</span>
+              <div class="formulas" id="formulas"></div>
+            </div>
+            <div>
+              <span class="section-label">為什麼這樣算？</span>
+              <p class="reason" id="stepReason"></p>
+              <div class="answer" id="stepResult" hidden></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="transport">
+          <div class="timeline">
+            <input type="range" id="timeline" min="0" value="0" step="0.1" aria-label="解題播放時間">
+            <span class="time" id="timeDisplay"></span>
+          </div>
+          <div class="controls">
+            <button type="button" class="control" id="previous"><span aria-hidden="true">←</span> 上一步</button>
+            <button type="button" class="control play" id="play"><span class="button-icon" id="playIcon" aria-hidden="true">▶</span><span id="playLabel">自動播放</span></button>
+            <button type="button" class="control next" id="next">下一步 <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </article>
+
+      <aside class="step-panel" aria-labelledby="steps-heading">
+        <div class="panel-heading"><h2 id="steps-heading">解題步驟</h2><span id="stepCounter"></span></div>
+        <ol class="step-list" id="stepList"></ol>
+        <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> 切換步驟　<kbd>空白</kbd> 播放</p>
+      </aside>
+    </div>
+    <p class="source-note">此題假設三點視為點電荷，忽略其他作用力。電荷以共同單位 q₀ 表示，相鄰距離為 d。</p>
+    <p id="announcement" class="screen-reader-only" aria-live="polite"></p>
+  </main>
+
+  <script>
+    const charges = [
+      { label: 'A', charge: 8, position: 0 },
+      { label: 'B', charge: -2, position: 1 },
+      { label: 'C', charge: 4, position: 2 }
+    ];
+
+    // Force values use F₀ = kq₀²/d². Positive values point to the right.
+    function calculatePair(left, right) {
+      const distance = right.position - left.position;
+      const magnitude = Math.abs(left.charge * right.charge) / distance ** 2;
+      const attractive = left.charge * right.charge < 0;
+      const onLeft = attractive ? magnitude : -magnitude;
+      return { left, right, distance, magnitude, attractive, onLeft, onRight: -onLeft };
+    }
+
+    const pairs = {
+      AB: calculatePair(charges[0], charges[1]),
+      BC: calculatePair(charges[1], charges[2]),
+      AC: calculatePair(charges[0], charges[2])
+    };
+
+    const forces = Object.fromEntries(charges.map(charge => [charge.label, []]));
+    for (const pair of Object.values(pairs)) {
+      forces[pair.left.label].push({ source: pair.right.label, value: pair.onLeft });
+      forces[pair.right.label].push({ source: pair.left.label, value: pair.onRight });
+    }
+    const net = Object.fromEntries(charges.map(({ label }) => [
+      label, forces[label].reduce((total, force) => total + force.value, 0)
+    ]));
+
+    // Native MathML keeps textbook notation available when the file is offline.
+    const indexed = (symbol, index) => `<msub><mi>${symbol}</mi><mi>${index}</mi></msub>`;
+    const q0 = '<msub><mi>q</mi><mn>0</mn></msub>';
+    const F0 = '<msub><mi>F</mi><mn>0</mn></msub>';
+    const square = expression => `<msup>${expression}<mn>2</mn></msup>`;
+    const fraction = (numerator, denominator) => `<mfrac><mrow>${numerator}</mrow><mrow>${denominator}</mrow></mfrac>`;
+    const parentheses = expression => `<mrow><mo>(</mo>${expression}<mo>)</mo></mrow>`;
+    const absolute = expression => `<mrow><mo>|</mo>${expression}<mo>|</mo></mrow>`;
+    const signedCharge = charge => `<mo>${charge < 0 ? '−' : '+'}</mo><mn>${Math.abs(charge)}</mn>${q0}`;
+    const squaredDistance = distance => square(distance === 1 ? '<mi>d</mi>' : parentheses(`<mn>${distance}</mn><mi>d</mi>`));
+    const pairFormula = pair => `<mi>F</mi><mo>=</mo><mi>k</mi>${fraction(
+      absolute(parentheses(signedCharge(pair.left.charge)) + parentheses(signedCharge(pair.right.charge))),
+      squaredDistance(pair.distance)
+    )}`;
+    const pairResult = pair => `<mi>F</mi><mo>=</mo><mn>${pair.magnitude}</mn>${F0}`;
+
+    const steps = [
+      {
+        title: '讀題，建立座標', short: '讀題與座標', tag: '已知條件', duration: 5,
+        diagram: { type: 'setup' },
+        formulas: [
+          `${indexed('q', 'A')}<mo>=</mo>${signedCharge(8)}`,
+          `${indexed('q', 'B')}<mo>=</mo>${signedCharge(-2)}`,
+          `${indexed('q', 'C')}<mo>=</mo>${signedCharge(4)}`,
+          '<mi>AB</mi><mo>=</mo><mi>BC</mi><mo>=</mo><mi>d</mi>'
+        ],
+        reason: '將 A、B、C 由左至右排列。用 d 代表相鄰距離，因此 A 到 C 的距離是 2d。指定向右為正方向，向左為負方向。',
+        description: 'A 為正 8，B 為負 2，C 為正 4。A、B 和 B、C 的距離均為 d，向右為正。'
+      },
+      {
+        title: '找出庫侖力的計算方式', short: '庫侖定律', tag: '公式', duration: 6,
+        diagram: { type: 'law' },
+        formulas: [
+          `<mi>F</mi><mo>=</mo><mi>k</mi>${fraction(absolute(indexed('q', 'i') + indexed('q', 'j')), square('<mi>r</mi>'))}`,
+          `${F0}<mo>=</mo>${fraction(`<mi>k</mi>${square(q0)}`, square('<mi>d</mi>'))}`
+        ],
+        reason: '力的大小與兩電荷量乘積的絕對值成正比，與距離平方成反比。異號電荷互相吸引，同號電荷互相排斥。令 F₀ 為共同的力單位，可以直接比較大小。',
+        description: '標示兩組相鄰距離 d，以及 A 到 C 的距離 2d。'
+      },
+      {
+        title: 'A 與 B 互相吸引', short: 'A、B 作用力', tag: '異號相吸', duration: 5,
+        diagram: { type: 'pair', pair: 'AB' },
+        formulas: [pairFormula(pairs.AB), pairResult(pairs.AB)],
+        reason: 'A 帶正電、B 帶負電，兩者相互吸引，距離為 d。因此 B 對 A 的力向右，A 對 B 的力向左，大小相同。',
+        result: 'A 受 +16F₀，B 受 −16F₀',
+        description: 'A 上向右的力為 16F₀，B 上向左的力為 16F₀。'
+      },
+      {
+        title: 'B 與 C 互相吸引', short: 'B、C 作用力', tag: '異號相吸', duration: 5,
+        diagram: { type: 'pair', pair: 'BC' },
+        formulas: [pairFormula(pairs.BC), pairResult(pairs.BC)],
+        reason: 'B 帶負電、C 帶正電，兩者同樣相吸，距離也為 d。C 對 B 的力向右，B 對 C 的力向左。',
+        result: 'B 受 +8F₀，C 受 −8F₀',
+        description: 'B 上向右的力為 8F₀，C 上向左的力為 8F₀。'
+      },
+      {
+        title: 'A 與 C 互相排斥', short: 'A、C 作用力', tag: '同號相斥', duration: 6,
+        diagram: { type: 'pair', pair: 'AC' },
+        formulas: [
+          pairFormula(pairs.AC),
+          `<mi>F</mi><mo>=</mo>${fraction('<mn>32</mn>', '<mn>4</mn>')}${F0}<mo>=</mo><mn>${pairs.AC.magnitude}</mn>${F0}`
+        ],
+        reason: 'A 與 C 都帶正電，所以彼此排斥。兩者距離為 2d，分母變成 4d²，因此力的大小為 8F₀。',
+        result: 'A 受 −8F₀，C 受 +8F₀',
+        description: 'A 上向左的排斥力為 8F₀，C 上向右的排斥力為 8F₀，兩者相距 2d。'
+      },
+      {
+        title: '將 A 所受的兩個力相加', short: '計算 A 的合力', tag: '合力 A', duration: 5,
+        diagram: { type: 'net', focus: 'A' },
+        formulas: [
+          `${indexed('F', 'A')}<mo>=</mo>${parentheses('<mo>+</mo><mn>16</mn><mo>−</mo><mn>8</mn>')}${F0}`,
+          `${indexed('F', 'A')}<mo>=</mo><mo>+</mo><mn>${net.A}</mn>${F0}`
+        ],
+        reason: 'B 吸引 A 向右，C 排斥 A 向左。兩力方向相反，所以將帶有正負號的力相加，合力指向較大的作用力。',
+        result: 'A 的合力向右，大小 8F₀',
+        description: 'A 受到 B 向右 16F₀ 及 C 向左 8F₀，淨力向右 8F₀。'
+      },
+      {
+        title: '將 B 所受的兩個力相加', short: '計算 B 的合力', tag: '合力 B', duration: 5,
+        diagram: { type: 'net', focus: 'B' },
+        formulas: [
+          `${indexed('F', 'B')}<mo>=</mo>${parentheses('<mo>−</mo><mn>16</mn><mo>+</mo><mn>8</mn>')}${F0}`,
+          `${indexed('F', 'B')}<mo>=</mo><mo>−</mo><mn>${Math.abs(net.B)}</mn>${F0}`
+        ],
+        reason: 'A 吸引 B 向左，C 吸引 B 向右。A 的吸引力較大，合力向左。',
+        result: 'B 的合力向左，大小 8F₀',
+        description: 'B 受到 A 向左 16F₀ 及 C 向右 8F₀，淨力向左 8F₀。'
+      },
+      {
+        title: 'C 的兩個力恰好抵消', short: '計算 C 的合力', tag: '合力 C', duration: 5,
+        diagram: { type: 'net', focus: 'C' },
+        formulas: [
+          `${indexed('F', 'C')}<mo>=</mo>${parentheses('<mo>−</mo><mn>8</mn><mo>+</mo><mn>8</mn>')}${F0}`,
+          `${indexed('F', 'C')}<mo>=</mo><mn>${net.C}</mn>`
+        ],
+        reason: 'B 吸引 C 向左，A 排斥 C 向右。兩個力的大小相等、方向相反，合力為零。',
+        result: 'C 的合力為 0',
+        description: 'C 受到 B 向左 8F₀ 及 A 向右 8F₀，合力為零。'
+      },
+      {
+        title: '比較三點的合力大小', short: '答案與驗算', tag: '最終答案', duration: 7,
+        diagram: { type: 'summary' },
+        formulas: [
+          `${absolute(indexed('F', 'A'))}<mo>:</mo>${absolute(indexed('F', 'B'))}<mo>:</mo>${absolute(indexed('F', 'C'))}`,
+          '<mo>=</mo><mn>8</mn><mo>:</mo><mn>8</mn><mo>:</mo><mn>0</mn>',
+          '<mo>=</mo><mn>1</mn><mo>:</mo><mn>1</mn><mo>:</mo><mn>0</mn>'
+        ],
+        reason: '三點合力的大小比為 1：1：0。若保留方向，帶正負號的比為 +1：−1：0。驗算時三點的內力總和為 +8F₀ − 8F₀ + 0 = 0，符合牛頓第三運動定律。',
+        result: 'A 向右、B 向左、C 合力為零',
+        description: 'A 的合力向右 8F₀，B 的合力向左 8F₀，C 的合力為零。大小比 1 比 1 比 0。'
+      }
+    ];
+
+    // The diagram takes a step and a normalized animation time. The same lesson
+    // data and rendering can also drive a video timeline in a later version.
+    const canvas = document.getElementById('diagram');
+    const ctx = canvas.getContext('2d');
+    const W = 760;
+    const H = 420;
+    const position = { A: 150, B: 380, C: 610 };
+    const axisY = 198;
+    const forceColor = '#17665b';
+    const netColor = '#9c581e';
+    const ink = '#182e32';
+    const subdued = '#60756c';
+    const font = '"PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+
+    function line(x1, y1, x2, y2, color, width = 1.5, dash = []) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.setLineDash(dash);
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function circle(x, y, radius, fill, stroke, strokeWidth = 1) {
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = strokeWidth; ctx.stroke(); }
+    }
+
+    function label(text, x, y, size, color = ink, weight = 600, align = 'center') {
+      ctx.font = `${weight} ${size}px ${font}`;
+      ctx.fillStyle = color;
+      ctx.textAlign = align;
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, x, y);
+    }
+
+    function bracket(x1, x2, y, caption, highlighted = false) {
+      const color = highlighted ? forceColor : '#8a9b8f';
+      line(x1, y - 7, x1, y + 7, color, 1.5);
+      line(x2, y - 7, x2, y + 7, color, 1.5);
+      line(x1, y, x2, y, color, highlighted ? 2.5 : 1.5);
+      label(caption, (x1 + x2) / 2, y + 21, 23, color, highlighted ? 700 : 500);
+    }
+
+    function forceArrow(x, y, value, progress, color, caption, labelBelow = false) {
+      const eased = 1 - (1 - progress) ** 3;
+      const direction = Math.sign(value);
+      const length = Math.abs(value) * 6.2 * eased;
+      const end = x + direction * length;
+      if (length > 1) {
+        ctx.save();
+        ctx.fillStyle = color;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        const head = Math.min(15, length);
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(end - direction * head, y);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(end, y);
+        ctx.lineTo(end - direction * head, y - 9);
+        ctx.lineTo(end - direction * head, y + 9);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, progress * 2.5);
+      label(caption, x + value * 3.1, y + (labelBelow ? 25 : -20), 25, color, 720);
+      ctx.restore();
+    }
+
+    function zeroForce(x, y, progress) {
+      ctx.save();
+      ctx.globalAlpha = progress;
+      circle(x, y, 12, '#f6f8f2', netColor, 2.5);
+      circle(x, y, 3.5, netColor);
+      label('0', x, y + 26, 25, netColor, 720);
+      ctx.restore();
+    }
+
+    function drawPair(pairKey, progress) {
+      const pair = pairs[pairKey];
+      const y = 83;
+      for (const [charge, value] of [[pair.left, pair.onLeft], [pair.right, pair.onRight]]) {
+        const x = position[charge.label];
+        line(x, y + 9, x, axisY - 52, '#b7c9bb', 1.4, [4, 5]);
+        forceArrow(x, y, value, progress, forceColor, `${pair.magnitude}F₀`);
+      }
+      label(pair.attractive ? '相吸' : '相斥', (position[pair.left.label] + position[pair.right.label]) / 2,
+        119, 19, subdued, 600);
+    }
+
+    function drawNet(focus, progress) {
+      const x = position[focus];
+      const [first, second] = forces[focus];
+      const lanes = [59, 116];
+      for (const [index, force] of [first, second].entries()) {
+        const y = lanes[index];
+        line(x, y + 9, x, axisY - 50, '#b7c9bb', 1.3, [4, 5]);
+        forceArrow(x, y, force.value, progress, forceColor, `${force.source} 對 ${focus}  ${Math.abs(force.value)}F₀`);
+      }
+      drawNetArrow(focus, progress);
+    }
+
+    function drawNetArrow(point, progress) {
+      const x = position[point];
+      const value = net[point];
+      const y = 348;
+      line(x, 293, x, y - 13, '#d7c9af', 1.4, [4, 5]);
+      if (value === 0) {
+        zeroForce(x, y, progress);
+      } else {
+        forceArrow(x, y, value, progress, netColor, `${Math.abs(value)}F₀`, true);
+      }
+    }
+
+    function drawDiagram(step, progress = 1) {
+      ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#f6f8f2';
+      ctx.fillRect(0, 0, W, H);
+      for (let x = 20; x < W; x += 29) {
+        for (let y = 20; y < H; y += 29) {
+          circle(x, y, .75, '#d8e3d7');
+        }
+      }
+
+      const scene = step.diagram;
+      const pair = scene.type === 'pair' ? pairs[scene.pair] : null;
+      line(35, axisY, 721, axisY, '#859c8d', 1.8);
+      line(713, axisY - 6, 721, axisY, '#859c8d', 1.8);
+      line(713, axisY + 6, 721, axisY, '#859c8d', 1.8);
+      label('+x', 709, axisY - 22, 20, subdued, 600);
+
+      for (const charge of charges) {
+        const x = position[charge.label];
+        const highlight = scene.focus === charge.label ||
+          (pair && [pair.left.label, pair.right.label].includes(charge.label));
+        if (highlight) circle(x, axisY, 44, '#e0eadb', '#88af96', 1.5);
+        circle(x, axisY, 34, charge.charge > 0 ? '#b94e3d' : '#286781', '#ffffff', 2.5);
+        label(charge.label, x, axisY - 52, 26, ink, 740);
+        label(charge.charge > 0 ? `+${charge.charge}` : `−${Math.abs(charge.charge)}`, x, axisY + 1, 29, '#ffffff', 750);
+      }
+
+      bracket(position.A, position.B, 258, 'd', scene.pair === 'AB');
+      bracket(position.B, position.C, 258, 'd', scene.pair === 'BC');
+      if (scene.type === 'law' || scene.pair === 'AC') {
+        bracket(position.A, position.C, 313, '2d', scene.pair === 'AC');
+      }
+
+      if (scene.type === 'pair') drawPair(scene.pair, progress);
+      if (scene.type === 'net') drawNet(scene.focus, progress);
+      if (scene.type === 'summary') {
+        for (const charge of charges) drawNetArrow(charge.label, progress);
+        label('三點的合力', W / 2, 72, 26, netColor, 700);
+      }
+      if (scene.type === 'setup') label('電荷量以 q₀ 為單位', W / 2, 76, 23, subdued, 600);
+      if (scene.type === 'law') label('距離變為 2 倍，力變為 1/4', W / 2, 76, 25, forceColor, 650);
+    }
+
+    const elements = Object.fromEntries([
+      'stepCount', 'stepTitle', 'stepTag', 'formulas', 'stepReason', 'stepResult',
+      'timeline', 'timeDisplay', 'previous', 'play', 'playIcon', 'playLabel', 'next',
+      'stepCounter', 'stepList', 'announcement'
+    ].map(id => [id, document.getElementById(id)]));
+
+    let totalDuration = 0;
+    const starts = steps.map(step => {
+      const start = totalDuration;
+      totalDuration += step.duration;
+      return start;
+    });
+
+    let currentTime = 0;
+    let currentIndex = 0;
+    let playing = false;
+    let lastFrame = 0;
+    let introStarted = performance.now();
+    let frameRequest = 0;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const stepButtons = steps.map((step, index) => {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'step-button';
+      const number = document.createElement('span');
+      number.className = 'step-number';
+      number.textContent = index + 1;
+      const name = document.createElement('span');
+      name.className = 'step-label';
+      name.textContent = step.short;
+      button.append(number, name);
+      button.addEventListener('click', () => selectStep(index));
+      item.append(button);
+      elements.stepList.append(item);
+      return button;
+    });
+
+    function stepAt(time) {
+      for (let index = starts.length - 1; index >= 0; index--) {
+        if (time >= starts[index]) return index;
+      }
+      return 0;
+    }
+
+    function renderStep() {
+      const step = steps[currentIndex];
+      elements.stepCount.textContent = `步驟 ${currentIndex + 1} / ${steps.length}`;
+      elements.stepCounter.textContent = `${currentIndex + 1} / ${steps.length}`;
+      elements.stepTitle.textContent = step.title;
+      elements.stepTag.textContent = step.tag;
+      elements.formulas.replaceChildren(...step.formulas.map((formula, index) => {
+        const row = document.createElement('div');
+        row.className = 'formula';
+        if (step.diagram.type === 'summary' && index === step.formulas.length - 1) row.classList.add('emphasis');
+        const math = document.createElementNS('http://www.w3.org/1998/Math/MathML', 'math');
+        math.setAttribute('display', 'block');
+        math.innerHTML = `<mrow>${formula}</mrow>`;
+        row.append(math);
+        return row;
+      }));
+      elements.stepReason.textContent = step.reason;
+      elements.stepResult.textContent = step.result || '';
+      elements.stepResult.hidden = !step.result;
+      elements.announcement.textContent = `${step.title}。${step.description}`;
+      canvas.setAttribute('aria-label', step.description);
+      for (const [index, button] of stepButtons.entries()) {
+        button.classList.toggle('is-past', index < currentIndex);
+        if (index === currentIndex) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
+      }
+      elements.previous.disabled = currentIndex === 0;
+      elements.next.disabled = currentIndex === steps.length - 1;
+    }
+
+    function timeLabel(seconds) {
+      const whole = Math.floor(seconds);
+      return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
+    }
+
+    function renderTransport() {
+      const finished = currentTime >= totalDuration;
+      elements.timeline.value = currentTime;
+      elements.timeDisplay.textContent = `${timeLabel(currentTime)} / ${timeLabel(totalDuration)}`;
+      elements.playIcon.textContent = playing ? 'Ⅱ' : finished ? '↻' : '▶';
+      elements.playLabel.textContent = playing ? '暫停' : finished ? '重新播放' : '自動播放';
+      elements.play.setAttribute('aria-label', elements.playLabel.textContent);
+    }
+
+    function setTime(time) {
+      currentTime = Math.max(0, Math.min(totalDuration, time));
+      const index = stepAt(currentTime);
+      if (index !== currentIndex) {
+        currentIndex = index;
+        introStarted = performance.now();
+        renderStep();
+      }
+      renderTransport();
+    }
+
+    function selectStep(index) {
+      if (index < 0 || index >= steps.length) return;
+      playing = false;
+      introStarted = performance.now();
+      setTime(starts[index]);
+      scheduleFrame();
+    }
+
+    function scheduleFrame() {
+      if (!frameRequest) frameRequest = requestAnimationFrame(frame);
+    }
+
+    function frame(now) {
+      frameRequest = 0;
+      if (playing) {
+        setTime(currentTime + (now - lastFrame) / 1000);
+        lastFrame = now;
+        if (currentTime >= totalDuration) {
+          playing = false;
+          renderTransport();
+        }
+      }
+      const sceneTime = currentTime - starts[currentIndex];
+      const introTime = (now - introStarted) / 1000;
+      const animationTime = playing ? sceneTime : Math.max(sceneTime, introTime);
+      const progress = reducedMotion.matches ? 1 : Math.max(0, Math.min(1, animationTime / .65));
+      drawDiagram(steps[currentIndex], progress);
+      if (playing || progress < 1) scheduleFrame();
+    }
+
+    function togglePlayback() {
+      if (playing) {
+        playing = false;
+      } else {
+        if (currentTime >= totalDuration) setTime(0);
+        lastFrame = performance.now();
+        playing = true;
+      }
+      renderTransport();
+      scheduleFrame();
+    }
+
+    elements.previous.addEventListener('click', () => selectStep(currentIndex - 1));
+    elements.next.addEventListener('click', () => selectStep(currentIndex + 1));
+    elements.play.addEventListener('click', togglePlayback);
+    elements.timeline.addEventListener('input', () => {
+      const time = Number(elements.timeline.value);
+      playing = false;
+      introStarted = performance.now();
+      setTime(time);
+      scheduleFrame();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.target.matches('input, a, [contenteditable]')) return;
+      if (event.key === 'ArrowLeft') selectStep(currentIndex - 1);
+      else if (event.key === 'ArrowRight') selectStep(currentIndex + 1);
+      else if (event.code === 'Space' && !event.target.matches('button')) togglePlayback();
+      else return;
+      event.preventDefault();
+    });
+
+    elements.timeline.max = totalDuration;
+    renderStep();
+    renderTransport();
+    drawDiagram(steps[0]);
+  </script>
+</body>
+</html>
