@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ee">
+  <title>正方形中的直角與 AA 相似證明｜解題實驗室</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ee;
+      --surface: #fffefa;
+      --ink: #182e32;
+      --muted: #586a68;
+      --line: #dce2d9;
+      --accent: #17665b;
+      --accent-light: #e3efe8;
+      --result: #9c581e;
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-synthesis: none;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.65; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; opacity: .42; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #b27629; outline-offset: 3px; }
+    .shell { max-width: 1320px; margin: 0 auto; padding: 0 40px; }
+    .masthead { border-bottom: 1px solid var(--line); }
+    .masthead .shell { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+    .brand { display: flex; gap: 12px; align-items: center; font-size: 19px; font-weight: 750; letter-spacing: .025em; }
+    .brand-mark { display: flex; align-items: center; justify-content: space-around; width: 37px; height: 26px; position: relative; }
+    .brand-mark::before { content: ""; position: absolute; left: 5px; right: 5px; height: 2px; background: var(--accent); }
+    .brand-mark i { z-index: 1; border: 2px solid var(--accent); width: 9px; height: 9px; border-radius: 50%; background: var(--paper); }
+    .brand-mark i:nth-child(2) { background: var(--accent); }
+    .subject { color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .045em; }
+    main { padding-top: 32px !important; padding-bottom: 48px !important; }
+    .question { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 27px; }
+    .question-text { max-width: 850px; }
+    .eyebrow { color: var(--accent); font-size: 12px; font-weight: 750; letter-spacing: .13em; margin: 0 0 7px; }
+    h1 { font-size: clamp(29px, 3.3vw, 46px); font-weight: 760; letter-spacing: -.04em; line-height: 1.2; margin: 0 0 13px; }
+    .problem { font-size: 16px; color: var(--muted); margin: 0; }
+    .workspace { display: grid; grid-template-columns: 252px minmax(0, 1fr); gap: 23px; align-items: start; grid-template-areas: "steps stage"; }
+    .step-panel { grid-area: steps; min-width: 0; }
+    .panel-heading { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 12px; }
+    .panel-heading h2 { margin: 0; font-size: 16px; }
+    .panel-heading span { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .step-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 5px; }
+    .step-button { width: 100%; display: flex; gap: 12px; align-items: center; border: 1px solid transparent; text-align: left; background: transparent; color: var(--ink); padding: 10px 12px; min-height: 53px; border-radius: 9px; transition: background .15s ease, border .15s ease; }
+    .step-button:hover { background: #eeefe8; }
+    .step-button[aria-current="step"] { background: var(--accent-light); border-color: #b7d4c5; font-weight: 700; color: #155548; }
+    .step-number { display: grid; place-items: center; font-size: 13px; font-weight: 650; color: var(--muted); flex: none; width: 27px; height: 27px; border-radius: 50%; border: 1px solid #cdd7ce; font-variant-numeric: tabular-nums; }
+    .step-button[aria-current="step"] .step-number { background: var(--accent); border-color: var(--accent); color: white; }
+    .step-button.is-past .step-number { border-color: transparent; color: var(--accent); background: #e3e9df; }
+    .step-label { overflow-wrap: anywhere; font-size: 14px; }
+    .keyboard-note { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+    .keyboard-note kbd { display: inline-block; padding: 0 5px; min-width: 22px; text-align: center; border-radius: 4px; border: 1px solid #ccd3cc; background: var(--surface); font-family: inherit; }
+    .lesson { grid-area: stage; background: var(--surface); border: 1px solid #d7dfd5; border-radius: 17px; min-width: 0; overflow: hidden; box-shadow: 0 8px 25px #1b392807; }
+    .lesson-heading { display: flex; gap: 18px; align-items: flex-start; justify-content: space-between; padding: 24px 27px 17px; }
+    .lesson-heading h2 { font-size: clamp(21px, 2.5vw, 30px); line-height: 1.3; letter-spacing: -.025em; margin: 3px 0 0; }
+    .step-count { font-size: 12px; color: var(--accent); font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: .035em; margin: 0; }
+    .step-tag { color: var(--accent); border: 1px solid #c6d9ca; background: #f2f7f0; border-radius: 5px; font-size: 12px; font-weight: 650; padding: 4px 9px; flex-shrink: 0; margin-top: 3px; }
+    .diagram { margin: 0 27px; border: 1px solid #dce4d9; border-radius: 12px; overflow: hidden; background: #f6f8f2; }
+    canvas { display: block; width: 100%; height: auto; }
+    .legend { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 27px; padding: 10px 0; color: var(--muted); font-size: 12px; }
+    .legend-types { display: flex; flex-wrap: wrap; gap: 16px; }
+    .legend-line { display: inline-block; width: 22px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 5px; background: var(--accent); }
+    .derivation { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); margin: 1px 27px 22px; border-top: 1px solid var(--line); padding-top: 16px; gap: 25px; }
+    .section-label { display: block; color: var(--muted); font-size: 12px; font-weight: 650; letter-spacing: .04em; margin: 0 0 7px; }
+    .formulas { display: grid; gap: 9px; }
+    .formula { color: var(--ink); font-size: clamp(23px, 2.4vw, 32px); min-width: 0; overflow-x: auto; }
+    .formula math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; font-size: 1em; text-align: left; }
+    .formula.emphasis { color: var(--result); }
+    .reason { color: #405856; font-size: 14px; margin: 0; line-height: 1.8; }
+    .answer { padding: 8px 11px; border-radius: 7px; margin-top: 9px; color: #744315; background: #f7eddf; font-size: 13px; font-weight: 700; }
+    .transport { border-top: 1px solid var(--line); background: #fbfcf8; padding: 16px 27px 19px; }
+    .timeline { display: flex; gap: 13px; align-items: center; margin-bottom: 14px; }
+    .timeline input { width: 100%; min-width: 0; cursor: pointer; accent-color: var(--accent); height: 18px; margin: 0; }
+    .time { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .controls { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+    .control { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid #cbd9cb; background: var(--surface); color: var(--ink); border-radius: 8px; padding: 9px 16px; min-height: 43px; font-size: 14px; font-weight: 650; white-space: nowrap; transition: background .15s ease; }
+    .control:not(:disabled):hover { background: var(--accent-light); }
+    .play { color: var(--accent); border-color: #a7c2b4; }
+    .next { background: var(--accent); border-color: var(--accent); color: white; }
+    .next:not(:disabled):hover { background: #105648; }
+    .button-icon { font-size: 15px; line-height: 1; }
+    .play .button-icon { font-size: 12px; min-width: 15px; }
+    .source-note { color: var(--muted); font-size: 12px; margin: 17px 0 0; }
+    .screen-reader-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    .exam-link { display: inline-block; color: var(--accent); font-size: 14px; font-weight: 700; text-underline-offset: 3px; margin-top: 14px; }
+    .exam-section { margin: 34px 0 0; scroll-margin-top: 16px; }
+    .exam-section h2 { font-size: clamp(21px, 2.5vw, 27px); margin: 0 0 5px; }
+    .exam-intro { color: var(--muted); font-size: 14px; margin: 0 0 15px; }
+    .exam-sheet { max-width: 740px; background: #fff; color: #202522; border: 1px solid #d5d8d3; border-radius: 9px; padding: 17px 22px; }
+    .exam-figure { margin: 0 0 10px; max-width: 680px; }
+    .exam-figure figcaption { font-size: 12px; color: #414743; text-align: center; }
+    .exam-items { display: grid; gap: 6px; }
+    .exam-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-width: 0; font-size: 14px; line-height: 1.55; }
+    .exam-item math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 22px; max-width: 100%; overflow-x: auto; }
+    .exam-item.final { border-top: 1px solid #c7cbc6; padding-top: 8px; margin-top: 4px; font-weight: 700; }
+    [hidden] { display: none !important; }
+
+    @media print {
+      body { background: #fff; }
+      .masthead, .question, .workspace, .source-note, .screen-reader-only, .exam-intro { display: none !important; }
+      main.shell { padding: 0 !important; }
+      .exam-section { margin: 0; break-inside: avoid; }
+      .exam-sheet { max-width: 100%; padding: 0; border: 0; }
+    }
+    @media (max-width: 1000px) {
+      .shell { padding-inline: 25px; }
+      .workspace { grid-template-columns: 205px minmax(0, 1fr); gap: 16px; }
+      .lesson-heading { padding-inline: 20px; }
+      .diagram, .legend, .derivation { margin-inline: 20px; }
+      .transport { padding-inline: 20px; }
+      .derivation { gap: 17px; }
+    }
+    @media (min-width: 1100px) {
+      .lesson-content { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(255px, 1fr); gap: 20px; padding: 0 27px 22px; align-items: start; }
+      .diagram, .legend { margin-inline: 0; }
+      .derivation { grid-template-columns: minmax(0, 1fr); gap: 22px; border-top: 0; border-left: 1px solid var(--line); margin: 0; padding: 1px 0 0 20px; align-content: start; }
+      .formula { font-size: clamp(22px, 1.9vw, 28px); }
+    }
+    @media (min-width: 721px) and (max-width: 900px) {
+      .derivation { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .shell { padding-inline: 16px; }
+      .masthead .shell { min-height: 54px; }
+      .brand { font-size: 17px; gap: 7px; }
+      .brand-mark { width: 29px; }
+      .subject { font-size: 12px; letter-spacing: 0; }
+      main { padding-top: 22px !important; }
+      .question { margin-bottom: 20px; }
+      .problem { font-size: 14px; line-height: 1.7; }
+      .workspace { grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage" "steps"; gap: 25px; }
+      .lesson { border-radius: 12px; }
+      .lesson-heading { padding: 17px 16px 13px; }
+      .diagram, .legend, .derivation { margin-inline: 12px; }
+      .legend { gap: 4px; font-size: 11px; }
+      .legend-types { gap: 10px; }
+      .derivation { grid-template-columns: minmax(0, 1fr); gap: 15px; padding-top: 13px; margin-bottom: 17px; }
+      .formula { font-size: 25px; }
+      .transport { padding: 13px 12px 15px; }
+      .control { padding-inline: 11px; font-size: 13px; gap: 5px; }
+      .controls { gap: 6px; }
+      .step-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+      .step-button { padding: 8px 6px; gap: 8px; }
+      .step-label { font-size: 13px; }
+      .keyboard-note { display: none; }
+      .exam-sheet { padding: 13px; }
+      .exam-item math { font-size: 19px; }
+    }
+    @media (max-width: 360px) {
+      .formula { font-size: 23px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>解題實驗室</div>
+      <div class="subject" id="subjectName"></div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="question" aria-labelledby="problem-title">
+      <div class="question-text">
+        <p class="eyebrow">互動解題</p>
+        <h1 id="problem-title"></h1>
+        <p class="problem" id="questionText"></p>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <article class="lesson" aria-label="互動解題畫面">
+        <div class="lesson-heading">
+          <div><p class="step-count" id="stepCount"></p><h2 id="stepTitle"></h2></div>
+          <span class="step-tag" id="stepTag"></span>
+        </div>
+
+        <div class="lesson-content">
+          <div class="visual">
+            <figure class="diagram">
+              <canvas id="diagram" width="1520" height="840" role="img" aria-label="解題圖形"></canvas>
+            </figure>
+            <div class="legend" id="diagramLegend" hidden>
+              <div class="legend-types" id="legendTypes"></div><span id="diagramCaption"></span>
+            </div>
+          </div>
+          <div class="derivation">
+            <div id="formulaGroup">
+              <span class="section-label">列式與計算</span>
+              <div class="formulas" id="formulas"></div>
+            </div>
+            <div>
+              <span class="section-label">為什麼這樣算？</span>
+              <p class="reason" id="stepReason"></p>
+              <div class="answer" id="stepResult" hidden></div>
+              <a class="exam-link" id="examLink" href="#exam-answer" hidden>查看考卷標準答案 →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="transport">
+          <div class="timeline">
+            <input type="range" id="timeline" min="0" value="0" step="0.1" aria-label="解題播放時間">
+            <span class="time" id="timeDisplay"></span>
+          </div>
+          <div class="controls">
+            <button type="button" class="control" id="previous"><span aria-hidden="true">←</span> 上一步</button>
+            <button type="button" class="control play" id="play"><span class="button-icon" id="playIcon" aria-hidden="true">▶</span><span id="playLabel">自動播放</span></button>
+            <button type="button" class="control next" id="next">下一步 <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </article>
+
+      <aside class="step-panel" aria-labelledby="steps-heading">
+        <div class="panel-heading"><h2 id="steps-heading">解題步驟</h2><span id="stepCounter"></span></div>
+        <ol class="step-list" id="stepList"></ol>
+        <a class="exam-link" href="#exam-answer">考卷標準答案 →</a>
+        <p class="keyboard-note"><kbd>←</kbd> <kbd>→</kbd> 切換步驟　<kbd>空白</kbd> 播放</p>
+      </aside>
+    </div>
+    <section class="exam-section" id="exam-answer" aria-labelledby="exam-heading">
+      <h2 id="exam-heading">考卷標準答案</h2>
+      <p class="exam-intro">考卷上可直接書寫的精簡列式與必要圖形。</p>
+      <div class="exam-sheet">
+        <figure class="exam-figure" id="examFigure" hidden>
+          <canvas id="examDiagram" width="1520" height="440" role="img"></canvas>
+          <figcaption id="examCaption" hidden></figcaption>
+        </figure>
+        <div class="exam-items" id="examItems"></div>
+      </div>
+    </section>
+    <p class="source-note" id="sourceNote" hidden></p>
+    <p id="announcement" class="screen-reader-only" aria-live="polite"></p>
+  </main>
+
+  <script>
+    const lesson = {
+  "subject": "math",
+  "slug": "square-aa-similarity-proof",
+  "title": "正方形中的直角與 AA 相似證明",
+  "topic": "平面幾何・相似三角形證明",
+  "description": "利用正方形的直角性質與同角的餘角相等，以 AA 相似性質證明 △CDE ∼ △BEF。",
+  "question": "如圖，在正方形 ABCD 中，E、F 兩點分別在 BC、AB 上，且 ∠2 = 90°，求證：△CDE ∼ △BEF。",
+  "note": "本題為「一線三直角（K 字型）」相似的經典構圖；書寫相似符號時須注意頂點對應順序 C↔B、D↔E、E↔F。",
+  "legend": [
+    {
+      "label": "已知直角／輔助標示",
+      "color": "#17665b"
+    },
+    {
+      "label": "推導等角／相似三角形",
+      "color": "#9c581e"
+    }
+  ],
+  "diagramCaption": "觀察 ∠1、∠3、∠4 的互餘關係，找出第二組相等的對應角",
+  "steps": [
+    {
+      "title": "讀題並標示正方形的直角",
+      "short": "讀題標示",
+      "tag": "已知條件",
+      "duration": 5,
+      "animationDuration": 0.75,
+      "diagram": {
+        "type": "setup"
+      },
+      "formulas": [
+        "\u003cmo\u003e∠\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmo\u003e∠\u003c/mo\u003e\u003cmi\u003eC\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e90\u003c/mn\u003e\u003cmo\u003e°\u003c/mo\u003e",
+        "\u003cmo\u003e∠\u003c/mo\u003e\u003cmn\u003e2\u003c/mn\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e90\u003c/mn\u003e\u003cmo\u003e°\u003c/mo\u003e"
+      ],
+      "reason": "因為 ABCD 是正方形，四個內角皆為 90°，先得到第一組相等的對應角 ∠C = ∠B = 90°；同時題目已知 ∠2 = 90°。",
+      "result": "∠C = ∠B = 90°",
+      "description": "正方形 ABCD 中，E 在 BC 上、F 在 AB 上，∠2 = 90°，∠B 與 ∠C 皆為直角。"
+    },
+    {
+      "title": "由底邊 BC 的平角求 ∠1 + ∠3",
+      "short": "平角關係",
+      "tag": "角度轉換",
+      "duration": 5.5,
+      "animationDuration": 0.85,
+      "diagram": {
+        "type": "straightAngle"
+      },
+      "formulas": [
+        "\u003cmo\u003e∠\u003c/mo\u003e\u003cmn\u003e1\u003c/mn\u003e\u003cmo\u003e+\u003c/mo\u003e\u003cmo\u003e∠\u003c/mo\u003e\u003cmn\u003e2\u003c/mn\u003e\u003cmo\u003e+\u003c/mo\u003e\u003cmo\u003e∠\u003c/mo\u003e\u003cmn\u003e3\u003c/mn\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e180\u003c/mn\u003e\u003cmo\u003e°\u003c/mo\u003e",
+        "\u003cmo\u003e∠\u003c/mo\u003e\u003cmn\u003e1\u003c/mn\u003e\u003cmo\u003e+\u003c/mo\u003e\u003cmo\u003e∠\u003c/mo\u003e\u003cmn\u003e3\u003c/mn\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e90\u003c/mn\u003e\u003cmo\u003e°\u003c/mo\u003e"
+      ],
+      "reason": "點 E 在直線 BC 上，∠1、∠2、∠3 構成平角 180°。扣掉已知的 ∠2 = 90°，可得 ∠1 與 ∠3 互餘。",
+      "result": "∠1 + ∠3 = 90°",
+      "description": "標示直線 BC 上以 E 為頂點的三個角 ∠1、∠2、∠3，總和為 180°。"
+    },
+    {
+      "title": "在直角 △CDE 中求 ∠4 + ∠3",
+      "short": "看 △CDE",
+      "tag": "內角和",
+      "duration": 5.5,
+      "animationDuration": 0.85,
+      "diagram": {
+        "type": "triangleCDE"
+      },
+      "formulas": [
+        "\u003cmo\u003e△\u003c/mo\u003e\u003cmi\u003eCDE\u003c/mi\u003e\u003cmtext\u003e 中，\u003c/mtext\u003e\u003cmo\u003e∠\u003c/mo\u003e\u003cmi\u003eC\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e90\u003c/mn\u003e\u003cmo\u003e°\u003c/mo\u003e",
+        "\u003cmo\u003e∠\u003c/mo\u003e\u003cmn\u003e4\u003c/mn\u003e\u003cmo\u003e+\u003c/mo\u003e\u003cmo\u003e∠\u003c/mo\u003e\u003cmn\u003e3\u003c/mn\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e90\u003c/mn\u003e\u003cmo\u003e°\u003c/mo\u003e"
+      ],
+      "reason": "在直角三角形 △CDE 中，∠C = 90°，由三角形內角和 180° 可知，另外兩個銳角 ∠4 與 ∠3 的和也是 90°。",
+      "result": "∠4 + ∠3 = 90°",
+      "description": "突顯直角 △CDE，顯示兩個銳角 ∠4 與 ∠3 互餘。"
+    },
+    {
+      "title": "同角的餘角相等，推得 ∠1 = ∠4",
+      "short": "同角餘角",
+      "tag": "關鍵等角",
+      "duration": 5.5,
+      "animationDuration": 0.85,
+      "diagram": {
+        "type": "equalAngle"
+      },
+      "formulas": [
+        "\u003cmo\u003e∠\u003c/mo\u003e\u003cmn\u003e1\u003c/mn\u003e\u003cmo\u003e+\u003c/mo\u003e\u003cmo\u003e∠\u003c/mo\u003e\u003cmn\u003e3\u003c/mn\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e90\u003c/mn\u003e\u003cmo\u003e°\u003c/mo\u003e",
+        "\u003cmo\u003e∠\u003c/mo\u003e\u003cmn\u003e4\u003c/mn\u003e\u003cmo\u003e+\u003c/mo\u003e\u003cmo\u003e∠\u003c/mo\u003e\u003cmn\u003e3\u003c/mn\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e90\u003c/mn\u003e\u003cmo\u003e°\u003c/mo\u003e",
+        "\u003cmo\u003e⇒\u003c/mo\u003e\u003cmo\u003e∠\u003c/mo\u003e\u003cmn\u003e1\u003c/mn\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmo\u003e∠\u003c/mo\u003e\u003cmn\u003e4\u003c/mn\u003e"
+      ],
+      "reason": "∠1 與 ∠4 都和同一個角 ∠3 互餘（相加等於 90°），因此 ∠1 = ∠4，即 ∠BEF = ∠CDE，取得第二組相等的對應角。",
+      "result": "∠1 = ∠4",
+      "description": "以橘色弧線突顯 ∠1 與 ∠4，說明兩者皆與 ∠3 互餘而相等。"
+    },
+    {
+      "title": "依 AA 相似性質完成證明",
+      "short": "AA 相似",
+      "tag": "證明完成",
+      "duration": 6,
+      "animationDuration": 0.85,
+      "diagram": {
+        "type": "similarity"
+      },
+      "formulas": [
+        "\u003cmo\u003e∠\u003c/mo\u003e\u003cmi\u003eC\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmo\u003e∠\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e90\u003c/mn\u003e\u003cmo\u003e°\u003c/mo\u003e",
+        "\u003cmo\u003e∠\u003c/mo\u003e\u003cmn\u003e4\u003c/mn\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmo\u003e∠\u003c/mo\u003e\u003cmn\u003e1\u003c/mn\u003e",
+        "\u003cmo\u003e∴\u003c/mo\u003e\u003cmo\u003e△\u003c/mo\u003e\u003cmi\u003eCDE\u003c/mi\u003e\u003cmo\u003e∼\u003c/mo\u003e\u003cmo\u003e△\u003c/mo\u003e\u003cmi\u003eBEF\u003c/mi\u003e"
+      ],
+      "reason": "在 △CDE 與 △BEF 中，已有兩組對應角分別相等（∠C = ∠B 且 ∠4 = ∠1），故由 AA 相似性質得證 △CDE ∼ △BEF。",
+      "result": "△CDE ∼ △BEF",
+      "description": "同時突顯 △CDE 與 △BEF 兩三角形，並標出兩組對應等角。"
+    }
+  ],
+  "exam": {
+    "diagram": {
+      "type": "exam"
+    },
+    "diagramDescription": "考卷簡圖：正方形 ABCD 中標示 E、F、直角記號 ∠B、∠C、∠2 = 90°，以及 ∠1、∠3、∠4。",
+    "diagramCaption": "標出 ∠1、∠2、∠3、∠4 與直角記號",
+    "items": [
+      {
+        "text": "∵ ABCD 為正方形，∴",
+        "formula": "\u003cmo\u003e∠\u003c/mo\u003e\u003cmi\u003eC\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmo\u003e∠\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e90\u003c/mn\u003e\u003cmo\u003e°\u003c/mo\u003e"
+      },
+      {
+        "text": "又 B、E、C 共線且 ∠2 = 90°，故",
+        "formula": "\u003cmo\u003e∠\u003c/mo\u003e\u003cmn\u003e1\u003c/mn\u003e\u003cmo\u003e+\u003c/mo\u003e\u003cmo\u003e∠\u003c/mo\u003e\u003cmn\u003e3\u003c/mn\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e180\u003c/mn\u003e\u003cmo\u003e°\u003c/mo\u003e\u003cmo\u003e−\u003c/mo\u003e\u003cmo\u003e∠\u003c/mo\u003e\u003cmn\u003e2\u003c/mn\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e90\u003c/mn\u003e\u003cmo\u003e°\u003c/mo\u003e"
+      },
+      {
+        "text": "在 △CDE 中，∵ ∠C = 90°，∴",
+        "formula": "\u003cmo\u003e∠\u003c/mo\u003e\u003cmn\u003e4\u003c/mn\u003e\u003cmo\u003e+\u003c/mo\u003e\u003cmo\u003e∠\u003c/mo\u003e\u003cmn\u003e3\u003c/mn\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e90\u003c/mn\u003e\u003cmo\u003e°\u003c/mo\u003e"
+      },
+      {
+        "text": "由上兩式得（同角的餘角相等）：",
+        "formula": "\u003cmo\u003e∠\u003c/mo\u003e\u003cmn\u003e1\u003c/mn\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmo\u003e∠\u003c/mo\u003e\u003cmn\u003e4\u003c/mn\u003e"
+      },
+      {
+        "text": "在 △CDE 與 △BEF 中，∠C = ∠B 且 ∠4 = ∠1，故",
+        "formula": "\u003cmo\u003e△\u003c/mo\u003e\u003cmi\u003eCDE\u003c/mi\u003e\u003cmo\u003e∼\u003c/mo\u003e\u003cmo\u003e△\u003c/mo\u003e\u003cmi\u003eBEF\u003c/mi\u003e\u003cmtext\u003e（AA 相似）\u003c/mtext\u003e"
+      }
+    ]
+  }
+};
+    const steps = lesson.steps;
+    const subjects = { math: '數學', physics: '物理', chemistry: '化學' };
+    const elements = Object.fromEntries([
+      'subjectName', 'problem-title', 'questionText', 'sourceNote', 'stepCount', 'stepTitle', 'stepTag',
+      'formulaGroup', 'formulas', 'stepReason', 'stepResult', 'examLink', 'diagram', 'diagramLegend',
+      'legendTypes', 'diagramCaption', 'timeline', 'timeDisplay', 'previous', 'play', 'playIcon',
+      'playLabel', 'next', 'stepCounter', 'stepList', 'announcement', 'examFigure', 'examDiagram',
+      'examCaption', 'examItems'
+    ].map(id => [id, document.getElementById(id)]));
+
+    elements.subjectName.textContent = [subjects[lesson.subject], lesson.topic].filter(Boolean).join(' / ');
+    elements['problem-title'].textContent = lesson.title;
+    elements.questionText.textContent = lesson.question;
+    elements.sourceNote.textContent = lesson.note || '';
+    elements.sourceNote.hidden = !lesson.note;
+
+    const mathNamespace = 'http://www.w3.org/1998/Math/MathML';
+    const mathTags = new Set('math mrow mi mn mo mtext mfrac msqrt mroot msub msup msubsup munder mover munderover mtable mtr mtd mstyle mspace mpadded menclose'.split(' '));
+    const mathAttributes = new Set('xmlns display mathvariant stretchy fence separator largeop movablelimits accent accentunder columnalign rowalign columnspacing rowspacing linethickness notation displaystyle scriptlevel mathsize width height depth lspace rspace form'.split(' '));
+
+    function makeMath(fragment, display = 'block') {
+      const doc = new DOMParser().parseFromString(
+        `<math xmlns="${mathNamespace}" display="${display}"><mrow>${fragment}</mrow></math>`, 'application/xml'
+      );
+      const root = doc.documentElement;
+      for (const node of [root, ...root.querySelectorAll('*')]) {
+        if (node.namespaceURI !== mathNamespace || !mathTags.has(node.localName) ||
+            [...node.attributes].some(attribute => !mathAttributes.has(attribute.name))) {
+          throw new Error(`Invalid MathML formula: ${fragment}`);
+        }
+      }
+      return document.importNode(root, true);
+    }
+
+    const palette = { ink: '#182e32', muted: '#60756c', accent: '#17665b', result: '#9c581e', positive: '#b94e3d', negative: '#286781', paper: '#f6f8f2' };
+    const monochrome = { ink: '#202522', muted: '#555b56', accent: '#202522', result: '#202522', positive: '#202522', negative: '#202522', paper: '#ffffff' };
+    const diagramFont = '"PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+
+    function drawingTools(context, width, height, colors) {
+      return {
+        width, height, colors,
+        line(x1, y1, x2, y2, color = colors.ink, weight = 2, dash = []) {
+          context.save();
+          context.strokeStyle = color; context.lineWidth = weight; context.setLineDash(dash);
+          context.beginPath(); context.moveTo(x1, y1); context.lineTo(x2, y2); context.stroke();
+          context.restore();
+        },
+        circle(x, y, radius, fill, stroke, weight = 2) {
+          context.save();
+          context.beginPath(); context.arc(x, y, radius, 0, Math.PI * 2);
+          if (fill) { context.fillStyle = fill; context.fill(); }
+          if (stroke) { context.strokeStyle = stroke; context.lineWidth = weight; context.stroke(); }
+          context.restore();
+        },
+        text(value, x, y, size = 24, color = colors.ink, weight = 600, align = 'center') {
+          context.save();
+          context.font = `${weight} ${size}px ${diagramFont}`;
+          context.fillStyle = color; context.textAlign = align; context.textBaseline = 'middle';
+          context.fillText(String(value), x, y); context.restore();
+        },
+        arrow(x1, y1, x2, y2, progress = 1, color = colors.accent, weight = 4) {
+          const dx = (x2 - x1) * progress;
+          const dy = (y2 - y1) * progress;
+          const length = Math.hypot(dx, dy);
+          if (length < 1) return;
+          const angle = Math.atan2(dy, dx);
+          const tip = Math.min(13, length);
+          context.save();
+          context.strokeStyle = color; context.fillStyle = color; context.lineWidth = weight;
+          context.lineCap = 'round'; context.beginPath(); context.moveTo(x1, y1);
+          context.lineTo(x1 + dx - Math.cos(angle) * tip, y1 + dy - Math.sin(angle) * tip); context.stroke();
+          context.translate(x1 + dx, y1 + dy); context.rotate(angle);
+          context.beginPath(); context.moveTo(0, 0); context.lineTo(-tip, -tip * .55);
+          context.lineTo(-tip, tip * .55); context.closePath(); context.fill(); context.restore();
+        }
+      };
+    }
+
+    function prepareCanvas(canvas, width, height, background, grid = false) {
+      const context = canvas.getContext('2d');
+      context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+      context.clearRect(0, 0, width, height);
+      context.fillStyle = background; context.fillRect(0, 0, width, height);
+      if (grid) {
+        context.fillStyle = '#d8e3d7';
+        for (let x = 20; x < width; x += 29) {
+          for (let y = 20; y < height; y += 29) {
+            context.beginPath(); context.arc(x, y, .75, 0, Math.PI * 2); context.fill();
+          }
+        }
+      }
+      return context;
+    }
+
+    // Interactive and exam geometry renderer for Square AA similarity proof.
+    // Exact coordinates on [0, 1]^2: B=(0,0), C=(1,0), D=(1,1), A=(0,1),
+    // E=(0.65, 0), F=(0, 0.2275) -> EF ⟂ ED (exact 90°).
+
+    const FONT = '"PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+
+    function mapCoords(ox, oy, size) {
+      const pt = (x, y) => ({ x: ox + x * size, y: oy - y * size });
+      return {
+        A: pt(0, 1),
+        B: pt(0, 0),
+        C: pt(1, 0),
+        D: pt(1, 1),
+        E: pt(0.65, 0),
+        F: pt(0, 0.2275)
+      };
+    }
+
+    function easeOutCubic(t) {
+      const clamped = Math.max(0, Math.min(1, t));
+      return 1 - (1 - clamped) ** 3;
+    }
+
+    function fillPolygon(ctx, pts, fillStyle) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.closePath();
+      ctx.fillStyle = fillStyle;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawRightAngleMark(ctx, vertex, p1, p2, size, color, lineWidth = 2) {
+      const u1x = p1.x - vertex.x;
+      const u1y = p1.y - vertex.y;
+      const l1 = Math.hypot(u1x, u1y) || 1;
+      const v1 = { x: (u1x / l1) * size, y: (u1y / l1) * size };
+
+      const u2x = p2.x - vertex.x;
+      const u2y = p2.y - vertex.y;
+      const l2 = Math.hypot(u2x, u2y) || 1;
+      const v2 = { x: (u2x / l2) * size, y: (u2y / l2) * size };
+
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lineWidth;
+      ctx.beginPath();
+      ctx.moveTo(vertex.x + v1.x, vertex.y + v1.y);
+      ctx.lineTo(vertex.x + v1.x + v2.x, vertex.y + v1.y + v2.y);
+      ctx.lineTo(vertex.x + v2.x, vertex.y + v2.y);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawAngleSector(ctx, vertex, p1, p2, radius, fill, stroke, lineWidth = 2) {
+      let a1 = Math.atan2(p1.y - vertex.y, p1.x - vertex.x);
+      let a2 = Math.atan2(p2.y - vertex.y, p2.x - vertex.x);
+      let diff = a2 - a1;
+      while (diff <= -Math.PI) diff += Math.PI * 2;
+      while (diff > Math.PI) diff -= Math.PI * 2;
+      const anticlockwise = diff < 0;
+
+      ctx.save();
+      if (fill) {
+        ctx.beginPath();
+        ctx.moveTo(vertex.x, vertex.y);
+        ctx.arc(vertex.x, vertex.y, radius, a1, a2, anticlockwise);
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+      }
+      if (stroke) {
+        ctx.beginPath();
+        ctx.arc(vertex.x, vertex.y, radius, a1, a2, anticlockwise);
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = lineWidth;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawPoint(tools, p, label, lx, ly, color, align = 'center', size = 21) {
+      tools.circle(p.x, p.y, 4.2, color, '#ffffff', 1.5);
+      tools.text(label, p.x + lx, p.y + ly, size, color, 700, align);
+    }
+
+    function drawPill(ctx, text, x, y, bg, border, textColor, size = 18) {
+      ctx.save();
+      ctx.font = `700 ${size}px ${FONT}`;
+      const metrics = ctx.measureText(text);
+      const w = metrics.width + 20;
+      const h = 32;
+      ctx.fillStyle = bg;
+      ctx.strokeStyle = border;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(x - w / 2, y - h / 2, w, h, 8);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = textColor;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, x, y + 1);
+      ctx.restore();
+    }
+
+    function drawScene(ctx, scene, progress, tools) {
+      const eased = easeOutCubic(progress);
+      const { ink, muted, accent, result } = tools.colors;
+      const P = mapCoords(145, 345, 270);
+      const type = scene.type || 'setup';
+
+      // 1. Background square fill + focus triangle shading
+      fillPolygon(ctx, [P.A, P.B, P.C, P.D], 'rgba(95, 138, 175, 0.14)');
+
+      if (type === 'triangleCDE') {
+        fillPolygon(ctx, [P.C, P.D, P.E], `rgba(23, 102, 91, ${0.16 * eased})`);
+      } else if (type === 'similarity') {
+        fillPolygon(ctx, [P.C, P.D, P.E], `rgba(23, 102, 91, ${0.15 * eased})`);
+        fillPolygon(ctx, [P.B, P.E, P.F], `rgba(156, 88, 30, ${0.15 * eased})`);
+      }
+
+      // 2. Angle sectors for specific steps
+      if (type === 'straightAngle') {
+        drawAngleSector(ctx, P.E, P.B, P.F, 40, `rgba(156, 88, 30, ${0.20 * eased})`, result, 2);
+        drawAngleSector(ctx, P.E, P.F, P.D, 28, `rgba(23, 102, 91, ${0.14 * eased})`, accent, 1.8);
+        drawAngleSector(ctx, P.E, P.D, P.C, 38, `rgba(156, 88, 30, ${0.20 * eased})`, result, 2);
+      } else if (type === 'triangleCDE') {
+        drawAngleSector(ctx, P.E, P.D, P.C, 36, `rgba(23, 102, 91, ${0.20 * eased})`, accent, 2);
+        drawAngleSector(ctx, P.D, P.E, P.C, 42, `rgba(23, 102, 91, ${0.20 * eased})`, accent, 2);
+      } else if (type === 'equalAngle') {
+        drawAngleSector(ctx, P.E, P.B, P.F, 42, `rgba(156, 88, 30, ${0.24 * eased})`, result, 2.8);
+        drawAngleSector(ctx, P.D, P.E, P.C, 44, `rgba(156, 88, 30, ${0.24 * eased})`, result, 2.8);
+        drawAngleSector(ctx, P.E, P.D, P.C, 32, 'rgba(96, 117, 108, 0.12)', muted, 1.5);
+      } else if (type === 'similarity') {
+        drawAngleSector(ctx, P.E, P.B, P.F, 40, `rgba(156, 88, 30, ${0.24 * eased})`, result, 2.6);
+        drawAngleSector(ctx, P.D, P.E, P.C, 42, `rgba(156, 88, 30, ${0.24 * eased})`, result, 2.6);
+      }
+
+      // 3. Base square and segments EF, DE
+      tools.line(P.A.x, P.A.y, P.B.x, P.B.y, ink, 2.4);
+      tools.line(P.B.x, P.B.y, P.C.x, P.C.y, ink, 2.4);
+      tools.line(P.C.x, P.C.y, P.D.x, P.D.y, ink, 2.4);
+      tools.line(P.D.x, P.D.y, P.A.x, P.A.y, ink, 2.4);
+      tools.line(P.E.x, P.E.y, P.F.x, P.F.y, ink, 2.2);
+      tools.line(P.E.x, P.E.y, P.D.x, P.D.y, ink, 2.2);
+
+      // Emphasize active edges
+      if (type === 'straightAngle') {
+        tools.line(P.B.x, P.B.y, P.C.x, P.C.y, result, 3.6);
+      } else if (type === 'triangleCDE') {
+        tools.line(P.C.x, P.C.y, P.D.x, P.D.y, accent, 3.4);
+        tools.line(P.D.x, P.D.y, P.E.x, P.E.y, accent, 3.4);
+        tools.line(P.E.x, P.E.y, P.C.x, P.C.y, accent, 3.4);
+      } else if (type === 'similarity') {
+        tools.line(P.C.x, P.C.y, P.D.x, P.D.y, accent, 3.2);
+        tools.line(P.D.x, P.D.y, P.E.x, P.E.y, accent, 3.2);
+        tools.line(P.E.x, P.E.y, P.C.x, P.C.y, accent, 3.2);
+        tools.line(P.B.x, P.B.y, P.E.x, P.E.y, result, 3.2);
+        tools.line(P.E.x, P.E.y, P.F.x, P.F.y, result, 3.2);
+        tools.line(P.F.x, P.F.y, P.B.x, P.B.y, result, 3.2);
+      }
+
+      // 4. Right angle marks
+      drawRightAngleMark(ctx, P.E, P.F, P.D, 15, accent, 2.2);
+      const showBC = ['setup', 'triangleCDE', 'similarity'].includes(type);
+      if (showBC) {
+        drawRightAngleMark(ctx, P.C, P.D, P.E, 14, accent, 2.2);
+        if (type !== 'triangleCDE') {
+          drawRightAngleMark(ctx, P.B, P.F, P.E, 14, type === 'similarity' ? result : accent, 2.2);
+        }
+      }
+
+      // 5. Angle labels 1, 2, 3, 4
+      const c1 = (type === 'equalAngle' || type === 'similarity' || type === 'straightAngle') ? result : ink;
+      const c2 = accent;
+      const c3 = (type === 'straightAngle' || type === 'triangleCDE') ? accent : ink;
+      const c4 = (type === 'equalAngle' || type === 'similarity') ? result : (type === 'triangleCDE' ? accent : ink);
+
+      tools.text('1', P.E.x - 52, P.E.y - 12, 19, c1, 700, 'center');
+      tools.text('2', P.E.x - 18, P.E.y - 32, 19, c2, 700, 'center');
+      tools.text('3', P.E.x + 26, P.E.y - 12, 19, c3, 700, 'center');
+      tools.text('4', P.D.x - 18, P.D.y + 62, 19, c4, 700, 'center');
+
+      // 6. Right-side summary callout pill
+      if (type === 'setup') {
+        drawPill(ctx, '∠C = ∠B = 90°', 580, 120, '#eef7f5', accent, accent, 19);
+        drawPill(ctx, '∠2 = 90°', 580, 175, '#eef7f5', accent, accent, 19);
+      } else if (type === 'straightAngle') {
+        drawPill(ctx, '平角 ∠1 + ∠2 + ∠3 = 180°', 575, 130, '#fdf6ee', result, result, 18);
+        drawPill(ctx, '∠1 + ∠3 = 90°', 575, 185, '#fdf6ee', result, result, 19);
+      } else if (type === 'triangleCDE') {
+        drawPill(ctx, '直角 △CDE 中', 575, 130, '#eef7f5', accent, accent, 18);
+        drawPill(ctx, '∠4 + ∠3 = 90°', 575, 185, '#eef7f5', accent, accent, 19);
+      } else if (type === 'equalAngle') {
+        drawPill(ctx, '同與 ∠3 互餘', 575, 130, '#fdf6ee', result, result, 18);
+        drawPill(ctx, '∠1 = ∠4', 575, 185, '#fdf6ee', result, result, 20);
+      } else if (type === 'similarity') {
+        drawPill(ctx, '∠C = ∠B 且 ∠4 = ∠1', 575, 130, '#eef7f5', accent, accent, 18);
+        drawPill(ctx, '△CDE ∼ △BEF (AA)', 575, 185, '#fdf6ee', result, result, 19);
+      }
+
+      // 7. Vertices
+      drawPoint(tools, P.A, 'A', -18, -8, ink, 'right');
+      drawPoint(tools, P.B, 'B', -18, 8, ink, 'right');
+      drawPoint(tools, P.C, 'C', 18, 8, ink, 'left');
+      drawPoint(tools, P.D, 'D', 18, -8, ink, 'left');
+      drawPoint(tools, P.E, 'E', 0, 22, ink, 'center');
+      drawPoint(tools, P.F, 'F', -18, -4, ink, 'right');
+    }
+
+    function drawExamScene(ctx, scene, tools) {
+      const { ink } = tools.colors;
+      const P = mapCoords(300, 186, 152);
+
+      // Square and internal segments
+      tools.line(P.A.x, P.A.y, P.B.x, P.B.y, ink, 1.8);
+      tools.line(P.B.x, P.B.y, P.C.x, P.C.y, ink, 1.8);
+      tools.line(P.C.x, P.C.y, P.D.x, P.D.y, ink, 1.8);
+      tools.line(P.D.x, P.D.y, P.A.x, P.A.y, ink, 1.8);
+      tools.line(P.E.x, P.E.y, P.F.x, P.F.y, ink, 1.6);
+      tools.line(P.E.x, P.E.y, P.D.x, P.D.y, ink, 1.6);
+
+      // Right angle marks at B, C, E
+      drawRightAngleMark(ctx, P.B, P.F, P.E, 10, ink, 1.4);
+      drawRightAngleMark(ctx, P.C, P.D, P.E, 10, ink, 1.4);
+      drawRightAngleMark(ctx, P.E, P.F, P.D, 10, ink, 1.5);
+
+      // Angle numbers
+      tools.text('1', P.E.x - 32, P.E.y - 8, 15, ink, 700, 'center');
+      tools.text('2', P.E.x - 11, P.E.y - 21, 15, ink, 700, 'center');
+      tools.text('3', P.E.x + 17, P.E.y - 8, 15, ink, 700, 'center');
+      tools.text('4', P.D.x - 11, P.D.y + 38, 15, ink, 700, 'center');
+
+      // Vertices
+      const pts = [
+        ['A', P.A, -12, -5, 'right'],
+        ['B', P.B, -12, 5, 'right'],
+        ['C', P.C, 12, 5, 'left'],
+        ['D', P.D, 12, -5, 'left'],
+        ['E', P.E, 0, 15, 'center'],
+        ['F', P.F, -12, -3, 'right']
+      ];
+      for (const [name, p, lx, ly, align] of pts) {
+        tools.circle(p.x, p.y, 2.8, ink);
+        tools.text(name, p.x + lx, p.y + ly, 16, ink, 700, align);
+      }
+    }
+
+    function renderDiagram(step, progress) {
+      const width = 760;
+      const height = 420;
+      const context = prepareCanvas(elements.diagram, width, height, palette.paper, lesson.grid !== false);
+      context.save();
+      drawScene(context, step.diagram, progress, drawingTools(context, width, height, palette));
+      context.restore();
+    }
+
+    function renderExam() {
+      const exam = lesson.exam;
+      if (exam.diagram) {
+        elements.examFigure.hidden = false;
+        elements.examDiagram.setAttribute('aria-label', exam.diagramDescription);
+        elements.examCaption.textContent = exam.diagramCaption || '';
+        elements.examCaption.hidden = !exam.diagramCaption;
+        const width = 760;
+        const height = 220;
+        const context = prepareCanvas(elements.examDiagram, width, height, monochrome.paper);
+        context.save();
+        drawExamScene(context, exam.diagram, drawingTools(context, width, height, monochrome));
+        context.restore();
+      }
+      elements.examItems.replaceChildren(...exam.items.map((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'exam-item';
+        if (index === exam.items.length - 1) row.classList.add('final');
+        if (item.text) {
+          const text = document.createElement('span');
+          text.textContent = item.text;
+          row.append(text);
+        }
+        if (item.formula) row.append(makeMath(item.formula, 'inline'));
+        return row;
+      }));
+    }
+
+    for (const entry of lesson.legend || []) {
+      const item = document.createElement('span');
+      const swatch = document.createElement('i');
+      swatch.className = 'legend-line';
+      swatch.style.backgroundColor = entry.color;
+      swatch.setAttribute('aria-hidden', 'true');
+      item.append(swatch, document.createTextNode(entry.label));
+      elements.legendTypes.append(item);
+    }
+
+    let totalDuration = 0;
+    const starts = steps.map(step => {
+      const start = totalDuration;
+      totalDuration += step.duration;
+      return start;
+    });
+    let currentTime = 0;
+    let currentIndex = 0;
+    let playing = false;
+    let lastFrame = 0;
+    let manualAnimationStart = null;
+    let frameRequest = 0;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const stepButtons = steps.map((step, index) => {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'step-button';
+      const number = document.createElement('span');
+      number.className = 'step-number'; number.textContent = index + 1;
+      const name = document.createElement('span');
+      name.className = 'step-label'; name.textContent = step.short;
+      button.append(number, name);
+      button.addEventListener('click', () => selectStep(index));
+      item.append(button); elements.stepList.append(item);
+      return button;
+    });
+
+    function stepAt(time) {
+      for (let index = starts.length - 1; index >= 0; index--) {
+        if (time >= starts[index]) return index;
+      }
+      return 0;
+    }
+
+    function renderStep() {
+      const step = steps[currentIndex];
+      const final = currentIndex === steps.length - 1;
+      elements.stepCount.textContent = `步驟 ${currentIndex + 1} / ${steps.length}`;
+      elements.stepCounter.textContent = `${currentIndex + 1} / ${steps.length}`;
+      elements.stepTitle.textContent = step.title;
+      elements.stepTag.textContent = step.tag || '';
+      elements.stepTag.hidden = !step.tag;
+      elements.formulaGroup.hidden = step.formulas.length === 0;
+      elements.formulas.replaceChildren(...step.formulas.map((formula, index) => {
+        const row = document.createElement('div');
+        row.className = 'formula';
+        if (final && index === step.formulas.length - 1) row.classList.add('emphasis');
+        row.append(makeMath(formula));
+        return row;
+      }));
+      elements.stepReason.textContent = step.reason;
+      elements.stepResult.textContent = step.result || '';
+      elements.stepResult.hidden = !step.result;
+      elements.examLink.hidden = !final;
+      elements.diagramCaption.textContent = step.caption || lesson.diagramCaption || '';
+      elements.diagramLegend.hidden = !elements.diagramCaption.textContent && !elements.legendTypes.childElementCount;
+      elements.announcement.textContent = `${step.title}。${step.description}`;
+      elements.diagram.setAttribute('aria-label', step.description);
+      for (const [index, button] of stepButtons.entries()) {
+        button.classList.toggle('is-past', index < currentIndex);
+        if (index === currentIndex) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
+      }
+      elements.previous.disabled = currentIndex === 0;
+      elements.next.disabled = final;
+    }
+
+    function timeLabel(seconds) {
+      const whole = Math.floor(seconds);
+      return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
+    }
+
+    function renderTransport() {
+      const finished = currentTime >= totalDuration;
+      elements.timeline.value = currentTime;
+      elements.timeDisplay.textContent = `${timeLabel(currentTime)} / ${timeLabel(totalDuration)}`;
+      elements.playIcon.textContent = playing ? 'Ⅱ' : finished ? '↻' : '▶';
+      elements.playLabel.textContent = playing ? '暫停' : finished ? '重新播放' : '自動播放';
+      elements.play.setAttribute('aria-label', elements.playLabel.textContent);
+    }
+
+    function setTime(time) {
+      currentTime = Math.max(0, Math.min(totalDuration, time));
+      const index = stepAt(currentTime);
+      if (index !== currentIndex) {
+        currentIndex = index;
+        renderStep();
+      }
+      renderTransport();
+    }
+
+    function selectStep(index) {
+      if (index < 0 || index >= steps.length) return;
+      playing = false;
+      manualAnimationStart = performance.now();
+      setTime(starts[index]);
+      scheduleFrame();
+    }
+
+    function scheduleFrame() {
+      if (!frameRequest) frameRequest = requestAnimationFrame(frame);
+    }
+
+    function frame(now) {
+      frameRequest = 0;
+      if (playing) {
+        setTime(currentTime + Math.max(0, now - lastFrame) / 1000);
+        lastFrame = now;
+        if (currentTime >= totalDuration) { playing = false; renderTransport(); }
+      }
+      const step = steps[currentIndex];
+      const elapsed = manualAnimationStart === null ? currentTime - starts[currentIndex] : (now - manualAnimationStart) / 1000;
+      const animation = step.animationDuration ?? Math.min(.65, step.duration);
+      const progress = reducedMotion.matches || animation === 0 ? 1 : Math.max(0, Math.min(1, elapsed / animation));
+      renderDiagram(step, progress);
+      if (playing || (manualAnimationStart !== null && progress < 1)) scheduleFrame();
+    }
+
+    function togglePlayback() {
+      manualAnimationStart = null;
+      if (playing) {
+        playing = false;
+      } else {
+        if (currentTime >= totalDuration) setTime(0);
+        lastFrame = performance.now();
+        playing = true;
+      }
+      renderTransport();
+      scheduleFrame();
+    }
+
+    elements.previous.addEventListener('click', () => selectStep(currentIndex - 1));
+    elements.next.addEventListener('click', () => selectStep(currentIndex + 1));
+    elements.play.addEventListener('click', togglePlayback);
+    elements.timeline.addEventListener('input', () => {
+      playing = false; manualAnimationStart = null;
+      setTime(Number(elements.timeline.value)); scheduleFrame();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.target.matches('input, a, [contenteditable]')) return;
+      if (event.key === 'ArrowLeft') selectStep(currentIndex - 1);
+      else if (event.key === 'ArrowRight') selectStep(currentIndex + 1);
+      else if (event.code === 'Space' && !event.target.matches('button')) togglePlayback();
+      else return;
+      event.preventDefault();
+    });
+
+    elements.timeline.max = totalDuration;
+    renderStep(); renderTransport(); renderDiagram(steps[0], 1); renderExam();
+  </script>
+</body>
+</html>
