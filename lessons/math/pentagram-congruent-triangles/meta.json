@@ -2,6 +2,6 @@
   "subject": "math",
   "slug": "pentagram-congruent-triangles",
   "title": "正五角星中的全等三角形證明",
-  "description": "從正五角星的對稱性與角度性質出發，辨識為何誤寫 △BDI 不成立，並找出與 △BJE 全等的 △BHD 完成證明。",
+  "description": "不預先背誦結論，從正五角星與內部正五邊形出發，一步步推出 108°、36° 與各邊等長性質，辨析 △BDI 並證明 △BJE ≅ △BHD。",
   "createdAt": "2026-12-30T14:31:19.925Z"
 }
