@@ -258,13 +258,13 @@
   "slug": "pentagram-congruent-triangles",
   "title": "正五角星中的全等三角形證明",
   "topic": "幾何與三角形全等",
-  "description": "不預先背誦結論，從正五角星與內部正五邊形出發，一步步推出 108°、36° 與各邊等長性質，辨析 △BDI 並證明 △BJE ≅ △BHD。",
-  "question": "如圖，在正五角星 ABCDE 中，內部交點依順時針順序為 F、G、H、I、J。若一開始不知道正五角星的角度與邊長性質，請先推導出內部五邊形內角、頂角與各線段的等長關係，再找出與 △BJE 全等的三角形（並說明為何 △BDI 不成立）完成證明。",
-  "note": "解題關鍵：先由對稱性確認 FGHIJ 為正五邊形，利用補角與三角形內角和推出 108° 與 36°，再進行全等證明。",
+  "description": "圖僅供參考，依據題目提示「每個頂角 36°、每邊等長、FGHIJ 為正五邊形（內角 108°）」，直接辨析為何不是 △BDI，並證明 △BJE ≅ △BHD。",
+  "question": "如圖（圖僅供參考），在正五角星 ABCDE 中，內部交點依順時針順序為 F、G、H、I、J。依提示已知：(1) 每個頂角皆為 36°（∠A = ∠B = ∠C = ∠D = ∠E = 36°）；(2) 外圍每小邊等長（AF = FB = BG = GC = …）；(3) FGHIJ 是正五邊形（五邊等長，每內角 108°），且長邊等長（BE = BD = …）。請依據這些提示，找出一個與 △BJE 全等的三角形並證明（同時說明為何 △BDI 不符合）。",
+  "note": "手繪草圖僅供參考位置關係，不可用眼睛目測大小；所有邊角相等都必須嚴格依據題目提示條件。",
   "grid": true,
   "legend": [
     {
-      "label": "正五邊形與外角推導",
+      "label": "目標 △BJE",
       "color": "#17665b"
     },
     {
@@ -276,78 +276,78 @@
       "color": "#b4651d"
     }
   ],
-  "diagramCaption": "由正五邊形內角 108° 推出外圍等腰三角形底角 72° 與頂角 36°。",
+  "diagramCaption": "草圖僅供參考位置；所有角度 36°、108° 與等長關係均依提示條件使用。",
   "steps": [
     {
-      "title": "由正五邊形內角和算出 108°",
-      "short": "推出內角 108°",
-      "tag": "性質推導",
+      "title": "整理提示條件，不靠目測草圖",
+      "short": "讀懂題目提示",
+      "tag": "提示條件",
       "duration": 6,
       "animationDuration": 0.7,
       "formulas": [
-        "\u003cmo\u003e(\u003c/mo\u003e\u003cmn\u003e5\u003c/mn\u003e\u003cmo\u003e&#8722;\u003c/mo\u003e\u003cmn\u003e2\u003c/mn\u003e\u003cmo\u003e)\u003c/mo\u003e\u003cmo\u003e&#215;\u003c/mo\u003e\u003cmn\u003e180\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e540\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e",
-        "\u003cmfrac\u003e\u003cmrow\u003e\u003cmn\u003e540\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e\u003c/mrow\u003e\u003cmn\u003e5\u003c/mn\u003e\u003c/mfrac\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e108\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e"
+        "\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eA\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eC\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eE\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e36\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e",
+        "\u003cmi\u003eF\u003c/mi\u003e\u003cmi\u003eG\u003c/mi\u003e\u003cmi\u003eH\u003c/mi\u003e\u003cmi\u003eI\u003c/mi\u003e\u003cmi\u003eJ\u003c/mi\u003e\u003cmtext\u003e&#160;每內角&#160;\u003c/mtext\u003e\u003cmn\u003e108\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e"
       ],
-      "reason": "正五角星具有五重對稱性，中央交點圍成的 FGHIJ 為正五邊形：五條內邊等長，且每個內角為 540° ÷ 5 = 108°。",
-      "result": "FGHIJ 每邊等長、每內角 108°",
-      "description": "高亮中央正五邊形 FGHIJ，標示內角和計算與單一內角 108°。",
+      "reason": "題圖僅供參考點位與連線關係。直接套用提示：(1) 五個頂角都是 36°；(2) 外圍十條小段都等長（AF = FB = …）；(3) FGHIJ 是正五邊形，五邊等長且每內角 108°；(4) 長邊 BE = BD = …。",
+      "result": "鎖定提示給的 36°、108° 與等長條件",
+      "description": "標示題目提示的所有等角（36°、108°）與等長線段條件。",
       "diagram": {
-        "mode": "derive_pentagon"
+        "mode": "hints_overview"
       }
     },
     {
-      "title": "利用補角與內角和推出頂角 36°",
-      "short": "推出頂角 36°",
-      "tag": "性質推導",
-      "duration": 7,
-      "animationDuration": 0.7,
-      "formulas": [
-        "\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eF\u003c/mi\u003e\u003cmi\u003eG\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e180\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e\u003cmo\u003e&#8722;\u003c/mo\u003e\u003cmn\u003e108\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e72\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e",
-        "\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e180\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e\u003cmo\u003e&#8722;\u003c/mo\u003e\u003cmn\u003e72\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e\u003cmo\u003e&#8722;\u003c/mo\u003e\u003cmn\u003e72\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e36\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e"
-      ],
-      "reason": "觀察上方小三角形 △BFG：∠BFG 與正五邊形內角互補，故為 180° − 108° = 72°；同理 ∠BGF = 72°。因此頂角 ∠B = 36°，由對稱性五個頂角 ∠A ～ ∠E 皆為 36°。",
-      "result": "五個頂角皆為 36°",
-      "description": "聚焦上方 △BFG，標出 108° 的補角 72° 與頂角 36°。",
-      "diagram": {
-        "mode": "derive_36"
-      }
-    },
-    {
-      "title": "推出外圍小邊與五條長邊皆等長",
-      "short": "推出各邊等長",
-      "tag": "性質推導",
+      "title": "依提示拆解 △BJE 的邊與角",
+      "short": "分析 △BJE",
+      "tag": "分析",
       "duration": 6,
       "animationDuration": 0.7,
       "formulas": [
-        "\u003cmover accent=\"true\"\u003e\u003cmrow\u003e\u003cmi\u003eA\u003c/mi\u003e\u003cmi\u003eF\u003c/mi\u003e\u003c/mrow\u003e\u003cmo\u003e&#8254;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmover accent=\"true\"\u003e\u003cmrow\u003e\u003cmi\u003eF\u003c/mi\u003e\u003cmi\u003eB\u003c/mi\u003e\u003c/mrow\u003e\u003cmo\u003e&#8254;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmover accent=\"true\"\u003e\u003cmrow\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eG\u003c/mi\u003e\u003c/mrow\u003e\u003cmo\u003e&#8254;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmo\u003e&#8230;\u003c/mo\u003e",
-        "\u003cmover accent=\"true\"\u003e\u003cmrow\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003c/mrow\u003e\u003cmo\u003e&#8254;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmover accent=\"true\"\u003e\u003cmrow\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eD\u003c/mi\u003e\u003c/mrow\u003e\u003cmo\u003e&#8254;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmover accent=\"true\"\u003e\u003cmrow\u003e\u003cmi\u003eA\u003c/mi\u003e\u003cmi\u003eC\u003c/mi\u003e\u003c/mrow\u003e\u003cmo\u003e&#8254;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmover accent=\"true\"\u003e\u003cmrow\u003e\u003cmi\u003eA\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003c/mrow\u003e\u003cmo\u003e&#8254;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmover accent=\"true\"\u003e\u003cmrow\u003e\u003cmi\u003eC\u003c/mi\u003e\u003cmi\u003eD\u003c/mi\u003e\u003c/mrow\u003e\u003cmo\u003e&#8254;\u003c/mo\u003e\u003c/mover\u003e"
+        "\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eJ\u003c/mi\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003cmi\u003eJ\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e36\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e",
+        "\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eJ\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e108\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e"
       ],
-      "reason": "因 △BFG 兩底角皆為 72°，故為等腰三角形（BF = BG）；五個外圍小三角形全等（ASA：72°－正五邊形邊－72°），所以十條外圍小邊等長，進而「2 小段 + 1 內邊」構成的五條長邊也全部等長。",
-      "result": "外圍小邊等長、長邊亦等長",
-      "description": "以刻度標出外圍等腰三角形的等長腰，以及組合成等長長邊的結構。",
+      "reason": "由提示直接讀出 △BJE 的條件：∠JBE = ∠B = 36°、∠BEJ = ∠E = 36°、頂角 ∠BJE = ∠FJI = 108°（正五邊形內角）；兩腰 BJ = BF + FJ、JE = JI + IE，都是「1 小段 + 1 正五邊形邊」。",
+      "result": "△BJE 兩底角 36°、頂角 108°",
+      "description": "高亮 △BJE，顯示依提示得到的 36°、108° 與兩腰線段組成。",
       "diagram": {
-        "mode": "derive_edges"
+        "mode": "focus_bje"
       }
     },
     {
-      "title": "看清 △BJE 並排除誤選的 △BDI",
-      "short": "辨析 △BDI",
+      "title": "依提示檢驗為何 △BDI 不全等",
+      "short": "排除 △BDI",
       "tag": "辨誤",
       "duration": 7,
       "animationDuration": 0.8,
       "formulas": [
-        "\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eI\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e18\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e\u003cmo\u003e&#8800;\u003c/mo\u003e\u003cmn\u003e36\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e",
-        "\u003cmover accent=\"true\"\u003e\u003cmrow\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmi\u003eI\u003c/mi\u003e\u003c/mrow\u003e\u003cmo\u003e&#8254;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e&#8800;\u003c/mo\u003e\u003cmover accent=\"true\"\u003e\u003cmrow\u003e\u003cmi\u003eE\u003c/mi\u003e\u003cmi\u003eJ\u003c/mi\u003e\u003c/mrow\u003e\u003cmo\u003e&#8254;\u003c/mo\u003e\u003c/mover\u003e"
+        "\u003cmover accent=\"true\"\u003e\u003cmrow\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmi\u003eI\u003c/mi\u003e\u003c/mrow\u003e\u003cmo\u003e&#8254;\u003c/mo\u003e\u003c/mover\u003e\u003cmtext\u003e&#160;只有 1 小段\u003c/mtext\u003e\u003cmo\u003e&#8800;\u003c/mo\u003e\u003cmover accent=\"true\"\u003e\u003cmrow\u003e\u003cmi\u003eJ\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003c/mrow\u003e\u003cmo\u003e&#8254;\u003c/mo\u003e\u003c/mover\u003e",
+        "\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eI\u003c/mi\u003e\u003cmo\u003e&#8800;\u003c/mo\u003e\u003cmn\u003e36\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e"
       ],
-      "reason": "△BJE 是頂角 ∠BJE = 108°、兩底角皆 36° 的等腰三角形。若誤取 △BDI，點 I 在對稱軸上、BI 不是星形邊（∠DBI = 18°），且 DI 只有一小段，形狀與邊長都不同，故 △BJE ≇ △BDI。",
+      "reason": "不要被草圖外貌誤導！看提示條件：△BJE 的腰 JE 是「1 小段 + 1 正五邊形邊」，但 △BDI 的 DI 只有 1 小段；且 BI 不是星形邊，∠DBI 也不是提示給的 36°（只有一半 18°）。因此 △BDI 不可能全等於 △BJE。",
       "result": "△BJE ≇ △BDI",
-      "description": "同時呈現綠色的 △BJE 與紅色的 △BDI，清楚顯示 BI 穿過對稱軸且 DI 太短。",
+      "description": "比較 △BJE 與 △BDI，指出 DI 只有一小段且 BI 非星形邊。",
       "diagram": {
         "mode": "compare_bdi"
       }
     },
     {
-      "title": "對稱找出 △BHD 並用 ASA 證明",
+      "title": "依提示對稱找到正確三角形 △BHD",
+      "short": "找出 △BHD",
+      "tag": "對稱",
+      "duration": 6,
+      "animationDuration": 0.8,
+      "formulas": [
+        "\u003cmi\u003eB\u003c/mi\u003e\u003cmo\u003e&#8596;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmo\u003e,\u003c/mo\u003e\u003cmspace width=\"0.6em\"/\u003e\u003cmi\u003eJ\u003c/mi\u003e\u003cmo\u003e&#8596;\u003c/mo\u003e\u003cmi\u003eH\u003c/mi\u003e\u003cmo\u003e,\u003c/mo\u003e\u003cmspace width=\"0.6em\"/\u003e\u003cmi\u003eE\u003c/mi\u003e\u003cmo\u003e&#8596;\u003c/mo\u003e\u003cmi\u003eD\u003c/mi\u003e",
+        "\u003cmo\u003e&#9651;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eJ\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003cmo\u003e&#8773;\u003c/mo\u003e\u003cmo\u003e&#9651;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eH\u003c/mi\u003e\u003cmi\u003eD\u003c/mi\u003e"
+      ],
+      "reason": "要找和 △BJE 一樣由「長邊 + 兩個 36° 頂角 + 108° 內角」組成的三角形，應把長邊 BE 換成長邊 BD、把 108° 頂角 J 換成 H，即得 △BHD。",
+      "result": "鎖定目標：△BHD",
+      "description": "將 △BJE 對應到以長邊 BD 為底、H 為 108° 頂角的 △BHD。",
+      "diagram": {
+        "mode": "mirror_bhd"
+      }
+    },
+    {
+      "title": "方法一：直接用提示的「36° 與長邊等長」證 ASA",
       "short": "ASA 證明",
       "tag": "證明",
       "duration": 7,
@@ -358,17 +358,17 @@
         "\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003cmi\u003eJ\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmi\u003eH\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e36\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e",
         "\u003cmo\u003e&#8756;\u003c/mo\u003e\u003cmspace width=\"0.3em\"/\u003e\u003cmo\u003e&#9651;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eJ\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003cmo\u003e&#8773;\u003c/mo\u003e\u003cmo\u003e&#9651;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eH\u003c/mi\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmtext\u003e&#160;(ASA)\u003c/mtext\u003e"
       ],
-      "reason": "沿過 B 的對稱軸將 △BJE 鏡像翻轉，對應得到 △BHD。兩三角形共用 ∠B = 36°、夾邊 BE = BD（長邊等長）、且 ∠E = ∠D = 36°，由 ASA 全等性質得證。",
+      "reason": "在 △BJE 與 △BHD 中，直接套用提示：(1) ∠B 共用皆 36°；(2) 長邊 BE = BD；(3) ∠E = ∠D = 36°。滿足 ASA 全等性質。",
       "result": "△BJE ≅ △BHD（ASA）",
-      "description": "在 △BJE 與 △BHD 上標記共用角 B、長邊 BE = BD 與底角 E = D，完成 ASA 證明。",
+      "description": "在 △BJE 與 △BHD 上標記共用角 B、長邊 BE = BD 與底角 E = D。",
       "diagram": {
         "mode": "prove_asa"
       }
     },
     {
-      "title": "用線段和與 SAS 雙重驗證並推廣",
-      "short": "SAS 驗證與推廣",
-      "tag": "驗證",
+      "title": "方法二：直接用提示的「每邊等長與 108°」證 SAS",
+      "short": "SAS 證明與推廣",
+      "tag": "證明",
       "duration": 6,
       "animationDuration": 0.7,
       "formulas": [
@@ -376,9 +376,9 @@
         "\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eJ\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eH\u003c/mi\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e108\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e",
         "\u003cmover accent=\"true\"\u003e\u003cmrow\u003e\u003cmi\u003eJ\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003c/mrow\u003e\u003cmo\u003e&#8254;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmover accent=\"true\"\u003e\u003cmrow\u003e\u003cmi\u003eJ\u003c/mi\u003e\u003cmi\u003eI\u003c/mi\u003e\u003c/mrow\u003e\u003cmo\u003e&#8254;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e+\u003c/mo\u003e\u003cmover accent=\"true\"\u003e\u003cmrow\u003e\u003cmi\u003eI\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003c/mrow\u003e\u003cmo\u003e&#8254;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmover accent=\"true\"\u003e\u003cmrow\u003e\u003cmi\u003eH\u003c/mi\u003e\u003cmi\u003eD\u003c/mi\u003e\u003c/mrow\u003e\u003cmo\u003e&#8254;\u003c/mo\u003e\u003c/mover\u003e"
       ],
-      "reason": "用「小段等長＋正五邊形邊長等長＋內角 108°」也能走 SAS 路線：BJ = BH、∠BJE = ∠BHD = 108°、JE = HD。旋轉後全圖共有 5 個全等三角形：△BJE、△BHD、△AIC、△AGE、△CFD。",
-      "result": "ASA 與 SAS 皆成立；共有 5 個全等三角形",
-      "description": "顯示 BJ = BH 與 JE = HD 的兩段等長構造，以及正五角星中另三個全等三角形。",
+      "reason": "用筆記提示的「每邊等長（AF = FB = …）與 FGHIJ 內角 108°」一樣能證：BJ = BH、∠BJE = ∠BHD = 108°、JE = HD，滿足 SAS 全等！旋轉後另可寫出 △AIC、△AGE、△CFD。",
+      "result": "△BJE ≅ △BHD（SAS 亦成立）",
+      "description": "顯示 BJ = BH 與 JE = HD 的等長線段組成，以及另外三個旋轉全等三角形。",
       "diagram": {
         "mode": "verify_sas"
       }
@@ -388,37 +388,30 @@
     "diagram": {
       "mode": "exam"
     },
-    "diagramDescription": "簡潔黑白正五角星示意圖，標示頂點 A、B、C、D、E 與交點 F、G、H、I、J，並強調 △BJE 與 △BHD。",
-    "diagramCaption": "圖中標示共用角 ∠B 與兩條等長長邊 BE、BD。",
+    "diagramDescription": "正五角星位置示意簡圖（僅供參考位置），標示頂點 A～E 與交點 F～J，強調 △BJE 與 △BHD。",
+    "diagramCaption": "依提示：∠B = ∠E = ∠D = 36°、BE = BD，以及每小段與正五邊形邊皆等長。",
     "items": [
       {
-        "text": "性質推導",
-        "formula": "\u003cmi\u003eF\u003c/mi\u003e\u003cmi\u003eG\u003c/mi\u003e\u003cmi\u003eH\u003c/mi\u003e\u003cmi\u003eI\u003c/mi\u003e\u003cmi\u003eJ\u003c/mi\u003e\u003cmtext\u003e&#160;為正五邊形，每內角&#160;\u003c/mtext\u003e\u003cmfrac\u003e\u003cmrow\u003e\u003cmn\u003e540\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e\u003c/mrow\u003e\u003cmn\u003e5\u003c/mn\u003e\u003c/mfrac\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e108\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e"
-      },
-      {
-        "formula": "\u003cmtext\u003e故外頂角皆為&#160;\u003c/mtext\u003e\u003cmn\u003e180\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e\u003cmo\u003e&#8722;\u003c/mo\u003e\u003cmn\u003e2\u003c/mn\u003e\u003cmo\u003e&#215;\u003c/mo\u003e\u003cmn\u003e72\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e36\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e"
-      },
-      {
         "text": "辨誤",
-        "formula": "\u003cmtext\u003e點&#160;\u003c/mtext\u003e\u003cmi\u003eI\u003c/mi\u003e\u003cmtext\u003e&#160;在對稱軸上，\u003c/mtext\u003e\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eI\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e18\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e\u003cmo\u003e&#8800;\u003c/mo\u003e\u003cmn\u003e36\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e\u003cmtext\u003e，故&#160;\u003c/mtext\u003e\u003cmo\u003e&#9651;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eJ\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003cmo\u003e&#8775;\u003c/mo\u003e\u003cmo\u003e&#9651;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmi\u003eI\u003c/mi\u003e\u003cmtext\u003e&#160;不成立\u003c/mtext\u003e"
+        "formula": "\u003cmtext\u003e依提示&#160;\u003c/mtext\u003e\u003cmover accent=\"true\"\u003e\u003cmrow\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmi\u003eI\u003c/mi\u003e\u003c/mrow\u003e\u003cmo\u003e&#8254;\u003c/mo\u003e\u003c/mover\u003e\u003cmtext\u003e&#160;僅一小段且&#160;\u003c/mtext\u003e\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eI\u003c/mi\u003e\u003cmo\u003e&#8800;\u003c/mo\u003e\u003cmn\u003e36\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e\u003cmtext\u003e，故&#160;\u003c/mtext\u003e\u003cmo\u003e&#9651;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eJ\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003cmo\u003e&#8775;\u003c/mo\u003e\u003cmo\u003e&#9651;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmi\u003eI\u003c/mi\u003e\u003c/math\u003e"
       },
       {
         "text": "證明目標",
-        "formula": "\u003cmtext\u003e取與&#160;\u003c/mtext\u003e\u003cmo\u003e&#9651;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eJ\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003cmtext\u003e&#160;對稱之&#160;\u003c/mtext\u003e\u003cmo\u003e&#9651;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eH\u003c/mi\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmtext\u003e（亦可用&#160;\u003c/mtext\u003e\u003cmo\u003e&#9651;\u003c/mo\u003e\u003cmi\u003eA\u003c/mi\u003e\u003cmi\u003eI\u003c/mi\u003e\u003cmi\u003eC\u003c/mi\u003e\u003cmo\u003e,\u003c/mo\u003e\u003cmo\u003e&#9651;\u003c/mo\u003e\u003cmi\u003eA\u003c/mi\u003e\u003cmi\u003eG\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003cmo\u003e,\u003c/mo\u003e\u003cmo\u003e&#9651;\u003c/mo\u003e\u003cmi\u003eC\u003c/mi\u003e\u003cmi\u003eF\u003c/mi\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmtext\u003e）\u003c/mtext\u003e"
+        "formula": "\u003cmtext\u003e取對應的&#160;\u003c/mtext\u003e\u003cmo\u003e&#9651;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eH\u003c/mi\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmtext\u003e（亦可用&#160;\u003c/mtext\u003e\u003cmo\u003e&#9651;\u003c/mo\u003e\u003cmi\u003eA\u003c/mi\u003e\u003cmi\u003eI\u003c/mi\u003e\u003cmi\u003eC\u003c/mi\u003e\u003cmo\u003e,\u003c/mo\u003e\u003cmo\u003e&#9651;\u003c/mo\u003e\u003cmi\u003eA\u003c/mi\u003e\u003cmi\u003eG\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003cmo\u003e,\u003c/mo\u003e\u003cmo\u003e&#9651;\u003c/mo\u003e\u003cmi\u003eC\u003c/mi\u003e\u003cmi\u003eF\u003c/mi\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmtext\u003e）\u003c/mtext\u003e"
       },
       {
-        "text": "在 △BJE 與 △BHD 中：",
+        "text": "在 △BJE 與 △BHD 中（依提示條件）：",
         "formula": "\u003cmtext\u003e(1)&#160;\u003c/mtext\u003e\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eJ\u003c/mi\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eH\u003c/mi\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e36\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e\u003cmtext\u003e（共用角）\u003c/mtext\u003e"
       },
       {
-        "formula": "\u003cmtext\u003e(2)&#160;\u003c/mtext\u003e\u003cmover accent=\"true\"\u003e\u003cmrow\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003c/mrow\u003e\u003cmo\u003e&#8254;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmover accent=\"true\"\u003e\u003cmrow\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eD\u003c/mi\u003e\u003c/mrow\u003e\u003cmo\u003e&#8254;\u003c/mo\u003e\u003c/mover\u003e\u003cmtext\u003e（對稱性，五條長邊等長）\u003c/mtext\u003e"
+        "formula": "\u003cmtext\u003e(2)&#160;\u003c/mtext\u003e\u003cmover accent=\"true\"\u003e\u003cmrow\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003c/mrow\u003e\u003cmo\u003e&#8254;\u003c/mo\u003e\u003c/mover\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmover accent=\"true\"\u003e\u003cmrow\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eD\u003c/mi\u003e\u003c/mrow\u003e\u003cmo\u003e&#8254;\u003c/mo\u003e\u003c/mover\u003e\u003cmtext\u003e（提示：長邊等長）\u003c/mtext\u003e"
       },
       {
-        "formula": "\u003cmtext\u003e(3)&#160;\u003c/mtext\u003e\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003cmi\u003eJ\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eE\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e36\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmi\u003eH\u003c/mi\u003e\u003cmtext\u003e（頂角皆為&#160;\u003c/mtext\u003e\u003cmn\u003e36\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e\u003cmtext\u003e）\u003c/mtext\u003e"
+        "formula": "\u003cmtext\u003e(3)&#160;\u003c/mtext\u003e\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003cmi\u003eJ\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eE\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmn\u003e36\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmo\u003e=\u003c/mo\u003e\u003cmo\u003e&#8736;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmi\u003eH\u003c/mi\u003e\u003cmtext\u003e（提示：每頂角&#160;\u003c/mtext\u003e\u003cmn\u003e36\u003c/mn\u003e\u003cmo\u003e&#176;\u003c/mo\u003e\u003cmtext\u003e）\u003c/mtext\u003e"
       },
       {
         "text": "得證",
-        "formula": "\u003cmo\u003e&#9651;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eJ\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003cmo\u003e&#8773;\u003c/mo\u003e\u003cmo\u003e&#9651;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eH\u003c/mi\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmtext\u003e&#160;（ASA 全等性質）\u003c/mtext\u003e"
+        "formula": "\u003cmo\u003e&#9651;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eJ\u003c/mi\u003e\u003cmi\u003eE\u003c/mi\u003e\u003cmo\u003e&#8773;\u003c/mo\u003e\u003cmo\u003e&#9651;\u003c/mo\u003e\u003cmi\u003eB\u003c/mi\u003e\u003cmi\u003eH\u003c/mi\u003e\u003cmi\u003eD\u003c/mi\u003e\u003cmtext\u003e&#160;（ASA 全等性質；亦可用 SAS）\u003c/mtext\u003e"
       }
     ]
   }
@@ -675,69 +668,47 @@
       // Base star
       drawBaseStar(ctx, g, tools, 'rgba(31, 41, 55, 0.42)');
 
-      if (mode === 'derive_pentagon') {
-        const a = Math.min(1, progress * 1.3);
-        drawPolygon(ctx, [F, G, H, I, J], `rgba(23, 102, 91, ${0.18 * a})`, c.accent, 2.8);
+      if (mode === 'hints_overview') {
+        drawPolygon(ctx, [F, G, H, I, J], 'rgba(23, 102, 91, 0.10)', 'rgba(23, 102, 91, 0.5)', 1.8);
         if (progress > 0.2) {
-          drawAngleArc(ctx, F, J, G, 18, c.result, '108°', 32);
+          drawAngleArc(ctx, B, D, E, 26, c.accent, '36°', 40);
+          drawAngleArc(ctx, A, C, E, 24, c.accent, '36°', 38);
+          drawAngleArc(ctx, C, D, A, 24, c.accent, '36°', 38);
+          drawAngleArc(ctx, D, B, C, 24, c.accent, '36°', 38);
+          drawAngleArc(ctx, E, A, B, 24, c.accent, '36°', 38);
           drawAngleArc(ctx, J, F, I, 18, c.result, '108°', 32);
+          drawTickMarks(ctx, A, F, 1, c.accent);
+          drawTickMarks(ctx, B, F, 1, c.accent);
+          drawTickMarks(ctx, B, G, 1, c.accent);
+          drawTickMarks(ctx, C, G, 1, c.accent);
         }
-        drawLabels(ctx, g, tools, new Set(['F', 'G', 'H', 'I', 'J']));
-
-        tools.text('步驟 1：中央正五邊形 FGHIJ', 455, 100, 17, c.accent, 700, 'left');
-        tools.text('• 五重對稱 ⇒ FGHIJ 為正五邊形', 455, 140, 14, c.ink, 600, 'left');
-        tools.text('• 五邊等長：FG = GH = HI = IJ = JF', 455, 170, 14, c.ink, 600, 'left');
-        tools.text('• 內角和 = (5 − 2) × 180° = 540°', 455, 200, 14, c.ink, 600, 'left');
-        tools.text('• 每個內角 = 540° ÷ 5 = 108°', 455, 232, 15, c.result, 700, 'left');
-        return;
-      }
-
-      if (mode === 'derive_36') {
-        drawPolygon(ctx, [F, G, H, I, J], 'rgba(23, 102, 91, 0.08)', 'rgba(23, 102, 91, 0.45)', 1.6);
-        const a = Math.min(1, progress * 1.3);
-        drawPolygon(ctx, [B, F, G], `rgba(180, 101, 29, ${0.2 * a})`, c.result, 2.8);
-
-        drawAngleArc(ctx, F, J, G, 16, c.accent, '108°', 30);
-        drawAngleArc(ctx, F, G, B, 20, c.result, '72°', 33);
-        drawAngleArc(ctx, G, B, F, 20, c.result, '72°', 33);
-        drawAngleArc(ctx, B, F, G, 28, c.ink, '36°', 44);
-        drawLabels(ctx, g, tools, new Set(['B', 'F', 'G', 'J']));
-
-        tools.text('步驟 2：推出頂角皆為 36°', 455, 100, 17, c.result, 700, 'left');
-        tools.text('看上方 △BFG：', 455, 138, 14, c.ink, 700, 'left');
-        tools.text('• ∠BFG = 180° − 108° = 72°（補角）', 455, 168, 14, c.ink, 600, 'left');
-        tools.text('• 同理 ∠BGF = 72°', 455, 198, 14, c.ink, 600, 'left');
-        tools.text('• ∠B = 180° − 72° − 72° = 36°', 455, 228, 14, c.ink, 700, 'left');
-        tools.text('⇒ 同理 ∠A = ∠B = ∠C = ∠D = ∠E = 36°', 455, 262, 13.5, c.accent, 700, 'left');
-        return;
-      }
-
-      if (mode === 'derive_edges') {
-        const outerTris = [
-          [B, F, G],
-          [C, G, H],
-          [E, H, I],
-          [D, I, J],
-          [A, J, F],
-        ];
-        outerTris.forEach((tri) => {
-          drawPolygon(ctx, tri, 'rgba(23, 102, 91, 0.14)', c.accent, 2.2);
-        });
-        drawTickMarks(ctx, B, F, 1, c.accent);
-        drawTickMarks(ctx, B, G, 1, c.accent);
-        drawTickMarks(ctx, A, F, 1, c.accent);
-        drawTickMarks(ctx, C, G, 1, c.accent);
-        drawTickMarks(ctx, D, J, 1, c.accent);
-        drawTickMarks(ctx, E, H, 1, c.accent);
-
         drawLabels(ctx, g, tools, new Set(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J']));
 
-        tools.text('步驟 3：推出各邊等長', 455, 100, 17, c.accent, 700, 'left');
-        tools.text('• △BFG 兩底角 72° ⇒ 等腰 (BF = BG)', 455, 140, 13.5, c.ink, 600, 'left');
-        tools.text('• 5 個外小三角形全等 (ASA)', 455, 170, 13.5, c.ink, 600, 'left');
-        tools.text('⇒ 10 條外圍小邊全部等長！', 455, 200, 14, c.accent, 700, 'left');
-        tools.text('• 每條長邊 = 2 小段 + 1 內邊', 455, 236, 13.5, c.ink, 600, 'left');
-        tools.text('⇒ BE = BD = AC = AE = CD', 455, 266, 14, c.ink, 700, 'left');
+        tools.text('直接依據題目提示（圖僅供參考）', 455, 100, 16.5, c.accent, 700, 'left');
+        tools.text('1. 每個頂角皆為 36°（∠A ～ ∠E）', 455, 140, 13.5, c.ink, 600, 'left');
+        tools.text('2. 外圍每小段等長（AF = FB = …）', 455, 170, 13.5, c.ink, 600, 'left');
+        tools.text('3. FGHIJ 為正五邊形：', 455, 200, 13.5, c.ink, 600, 'left');
+        tools.text('   五邊等長，每內角 108°', 455, 222, 13.5, c.result, 700, 'left');
+        tools.text('4. 長邊等長（BE = BD = …）', 455, 254, 13.5, c.ink, 700, 'left');
+        return;
+      }
+
+      if (mode === 'focus_bje') {
+        const alpha = Math.min(1, progress * 1.4);
+        drawPolygon(ctx, [B, J, E], `rgba(23, 102, 91, ${0.18 * alpha})`, c.accent, 3);
+        drawAngleArc(ctx, B, J, E, 28, c.accent, '36°', 43);
+        drawAngleArc(ctx, E, B, J, 28, c.accent, '36°', 43);
+        drawAngleArc(ctx, J, B, E, 20, c.result, '108°', 34);
+        drawTickMarks(ctx, B, J, 1, c.accent);
+        drawTickMarks(ctx, J, E, 1, c.accent);
+        drawLabels(ctx, g, tools, new Set(['B', 'J', 'E']));
+
+        tools.text('依提示看 △BJE 的邊與角', 455, 105, 17, c.accent, 700, 'left');
+        tools.text('• ∠B = ∠E = 36°（提示頂角）', 455, 145, 13.5, c.ink, 600, 'left');
+        tools.text('• ∠BJE = 108°（正五邊形內角）', 455, 175, 13.5, c.ink, 600, 'left');
+        tools.text('• 底邊 BE 為長邊', 455, 205, 13.5, c.ink, 600, 'left');
+        tools.text('• 兩腰 BJ = BF + FJ，JE = JI + IE', 455, 235, 13.5, c.ink, 600, 'left');
+        tools.text('  （皆為 1 小段 + 1 內五邊形邊）', 455, 258, 13, c.muted, 500, 'left');
         return;
       }
 
